@@ -78,7 +78,7 @@ Every file in `tests/engine/` can be run the same way.
 
 [MIT](LICENSE) © 2026 ngyoc
 
-The PES writer and reader (`js/pes.js`, `js/pesread.js`) are ports of [pyembroidery](https://github.com/EmbroidePy/pyembroidery), also MIT-licensed; its notice is included in `LICENSE`.
+The PES writer and reader (`js/pes.js`, `js/pesread.js`) are ports of [pyembroidery](https://github.com/EmbroidePy/pyembroidery), also MIT-licensed; its notice is in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ---
 
