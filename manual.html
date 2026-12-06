@@ -1,0 +1,1067 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>刺繍スタジオ 使い方</title>
+<style>
+:root{--bg:#f0f2f5;--card:#fff;--panel:#eef0f3;--text:#1c1e21;--sub:#5f6368;--line:#dddfe2;--accent:#1877f2;--ok:#28a745;--warn:#b58100;--kbd:#eef0f3;--mark:#ff7a1a;--sel:rgba(24,119,242,.10)}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1d21;--card:#23262b;--panel:#2b2f35;--text:#e6e8eb;--sub:#a0a7b1;--line:#363b42;--accent:#3d8bfd;--ok:#3fb950;--warn:#d29922;--kbd:#30343a;--sel:rgba(61,139,253,.16)}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Segoe UI","Yu Gothic UI",Meiryo,Roboto,Helvetica,Arial,sans-serif;font-size:15.5px;line-height:1.85;overflow-wrap:anywhere}
+.layout{display:grid;grid-template-columns:230px minmax(0,900px);gap:24px;max-width:1170px;margin:0 auto;padding:24px 16px 60px}
+.sidetoc{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;font-size:13.5px;line-height:1.6;padding:12px 8px 12px 0}
+.sidetoc b{display:block;font-size:13px;color:var(--sub);margin:0 0 6px 10px}
+.sidetoc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+.sidetoc li{counter-increment:t;margin:0}
+.sidetoc a{display:block;padding:4px 10px;border-radius:6px;color:var(--text);text-decoration:none}
+.sidetoc a::before{content:counter(t) ". ";color:var(--sub)}
+.sidetoc a:hover{background:var(--sel)}
+main{min-width:0}
+h1{font-size:26px;margin:0 0 4px}
+.lead{color:var(--sub);margin:0 0 14px}
+nav.toc,section{background:var(--card);border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.08);padding:18px 24px;margin-bottom:16px}
+nav.toc ol{margin:0;padding-left:24px;columns:2;column-gap:28px}
+nav.toc li{break-inside:avoid}
+nav.toc a{text-decoration:none}
+a{color:var(--accent)}
+h2{font-size:21px;margin:0 0 10px;display:flex;align-items:center;gap:10px;line-height:1.4}
+h2 .no{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-size:14px;flex:none}
+h3{font-size:17px;margin:22px 0 6px;padding-top:12px;border-top:1px solid var(--line)}
+h2+h3,h2+p+h3{border-top:0;padding-top:0}
+h4{font-size:15.5px;margin:14px 0 2px}
+p{margin:6px 0}
+ul,ol{margin:6px 0;padding-left:22px}
+li{margin:3px 0}
+img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(--line);margin:12px 0 4px}
+.cap{font-size:13px;color:var(--sub);margin:0 0 8px}
+kbd{display:inline-block;background:var(--kbd);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 6px;font-size:12.5px;font-family:inherit;line-height:1.6;white-space:nowrap}
+.tw{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+td,th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{color:var(--sub);font-weight:600;font-size:13px;white-space:nowrap}
+td.k{white-space:nowrap;font-weight:600}
+.tip,.warn{padding:8px 12px;margin:12px 0;border-radius:0 6px 6px 0}
+.tip{border-left:3px solid var(--ok);background:rgba(40,167,69,.08)}
+.warn{border-left:3px solid var(--warn);background:rgba(181,129,0,.09)}
+.tip b,.warn b{display:block}
+.keynote{font-size:14px}
+.big{display:block;text-align:center;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;border-radius:8px;padding:12px;margin:12px 0 16px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.flow div{background:var(--bg);border-radius:8px;padding:10px;text-align:center;font-size:14px;line-height:1.6}
+.flow b{display:block;font-size:15px;color:var(--accent)}
+.step{counter-reset:s;list-style:none;padding-left:0}
+.step>li{counter-increment:s;padding:8px 0 8px 40px;position:relative;border-bottom:1px dashed var(--line)}
+.step>li:last-child{border-bottom:0}
+.step>li::before{content:counter(s);position:absolute;left:0;top:8px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:grid;place-items:center;line-height:1}
+.shot{position:relative;margin:12px 0 4px}
+.shot img{margin:0}
+.pin{position:absolute;transform:translate(-50%,-50%);width:24px;height:24px;border-radius:50%;background:var(--mark);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center;line-height:1;box-shadow:0 0 0 3px rgba(255,255,255,.9),0 2px 6px rgba(0,0,0,.4)}
+.legend{counter-reset:n;list-style:none;padding-left:0}
+.legend li{counter-increment:n;padding-left:34px;position:relative}
+.legend li::before{content:counter(n);position:absolute;left:0;top:3px;width:22px;height:22px;border-radius:50%;background:var(--mark);color:#fff;font-size:12.5px;font-weight:700;display:grid;place-items:center;line-height:1}
+.types td.sv{width:70px;padding-right:4px}
+.types svg{display:block;width:56px;height:34px;color:var(--text)}
+.types td.nm{white-space:nowrap;font-weight:600}
+.grp td{background:var(--bg);font-weight:700;font-size:13.5px;color:var(--sub)}
+.back{font-size:13px;text-align:right;margin:14px 0 0}
+.back a{text-decoration:none}
+@media (max-width:1100px){.layout{grid-template-columns:minmax(0,1fr);max-width:932px}.sidetoc{display:none}}
+@media (max-width:640px){
+  .layout{padding:16px 16px 48px}
+  nav.toc,section{padding:14px 14px}
+  nav.toc ol{columns:1}
+  .flow{grid-template-columns:1fr 1fr}
+  td.k,th{white-space:normal}
+  .pin{width:18px;height:18px;font-size:10.5px;box-shadow:0 0 0 2px rgba(255,255,255,.9)}
+  .step>li{padding-left:36px}
+  h2{font-size:19px}
+  .types tr:not(.grp){display:grid;grid-template-columns:64px minmax(0,1fr);border-bottom:1px solid var(--line)}
+  .types tr:not(.grp) td{border-bottom:0}
+  .types td.sv{grid-row:span 2;width:auto}
+  .types td.nm{padding-bottom:0}
+  .types td.nm+td{padding-top:2px}
+  .grp{display:block}
+  .grp td{display:block}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidetoc" aria-label="目次">
+  <b>目次</b>
+  <ol>
+    <li><a href="#about">はじめに</a></li>
+    <li><a href="#words">最初に覚える言葉</a></li>
+    <li><a href="#first">はじめての1枚</a></li>
+    <li><a href="#screen">画面の見方</a></li>
+    <li><a href="#make">形を作る</a></li>
+    <li><a href="#stitch">縫い方</a></li>
+    <li><a href="#edge">ふち</a></li>
+    <li><a href="#sym">対称</a></li>
+    <li><a href="#order">重なりと縫う順</a></li>
+    <li><a href="#table">ブロックの一覧（表）</a></li>
+    <li><a href="#view">仕上がりの確認</a></li>
+    <li><a href="#export">書き出し</a></li>
+    <li><a href="#craft">作る機能</a></li>
+    <li><a href="#doc">作品の設定</a></li>
+    <li><a href="#keys">ショートカット</a></li>
+    <li><a href="#faq">困ったとき</a></li>
+    <li><a href="#glossary">用語集</a></li>
+  </ol>
+</aside>
+<main>
+  <h1>刺繍スタジオ 使い方</h1>
+  <p class="lead">ブラザーの刺繍ミシンで縫うデータ（PES）を作るツールの説明書です。1〜3章を順に読むと、見本を使って最初の1枚を書き出せます。4章からは機能ごとの説明です。わからない機能は目次から引いてください。</p>
+  <a class="big" href="tutorials.html">作りたいものから探す（チュートリアル）</a>
+  <p class="tip keynote"><b>キーの書き方</b>この説明書では Mac の記号でキーを書いています。Windows では <kbd>⌘</kbd> を <kbd>Ctrl</kbd>、<kbd>⌥</kbd> を <kbd>Alt</kbd>、<kbd>⇧</kbd> を <kbd>Shift</kbd> に読みかえてください（例：<kbd>⌘Z</kbd> は <kbd>Ctrl+Z</kbd>）。アプリの画面のキー表示は、使っているパソコンに合わせて自動で変わります。</p>
+
+  <nav class="toc" id="toc">
+    <h2>目次</h2>
+    <ol>
+      <li><a href="#about">はじめに</a></li>
+      <li><a href="#words">最初に覚える言葉</a></li>
+      <li><a href="#first">はじめての1枚（見本で練習）</a></li>
+      <li><a href="#screen">画面の見方</a></li>
+      <li><a href="#make">形を作る</a></li>
+      <li><a href="#stitch">縫い方</a></li>
+      <li><a href="#edge">ふち</a></li>
+      <li><a href="#sym">対称（ミラー）</a></li>
+      <li><a href="#order">重なりと縫う順</a></li>
+      <li><a href="#table">ブロックの一覧（表）</a></li>
+      <li><a href="#view">仕上がりの確認</a></li>
+      <li><a href="#export">書き出し</a></li>
+      <li><a href="#craft">作る機能（アップリケ・ワッペンなど）</a></li>
+      <li><a href="#doc">作品の設定</a></li>
+      <li><a href="#keys">ショートカット</a></li>
+      <li><a href="#faq">困ったとき</a></li>
+      <li><a href="#glossary">用語集</a></li>
+    </ol>
+  </nav>
+
+  <!-- 1 -->
+  <section id="about">
+    <h2><span class="no">1</span>はじめに</h2>
+    <h3>刺繍データとは</h3>
+    <p>刺繍ミシンは、絵をそのまま縫うことはできません。どこに針を落とし、どの順に縫うかを並べたデータが要ります。これが刺繍データです。</p>
+    <p>このツールでは、針の位置を自分で打つ必要はありません。形を作って縫い方を選ぶと、針の位置は自動で計算されます。できたデータは PES というファイルに書き出します。USB メモリなどでミシンに入れて縫います。</p>
+    <h3>作業の流れ</h3>
+    <div class="flow">
+      <div><b>① デザイン</b>形を作る</div>
+      <div><b>② 縫い方</b>どう縫うか決める</div>
+      <div><b>③ 縫い順</b>縫う順番を決めて確かめる</div>
+      <div><b>④ 書き出し</b>PES に保存する</div>
+    </div>
+    <p>画面の上にある「デザイン」「縫い方」「縫い順」「書き出し」の4つのボタンが、この4つの作業にあたります。左から順に進めますが、いつでも行き来できます。どの画面でも同じデータを扱っているので、切り替えても作業は消えません。</p>
+    <p class="tip">作業はブラウザの中に自動で保存されます。ブラウザを閉じても、次に開くと続きから始まります。</p>
+    <p class="back"><a href="#toc">目次へ</a></p>
+  </section>
+
+  <!-- 2 -->
+  <section id="words">
+    <h2><span class="no">2</span>最初に覚える言葉</h2>
+    <h3>ブロック</h3>
+    <p>縫う形ひとつ分のまとまりを「ブロック」と呼びます。「鳥の体」「葉っぱ」のように、色や縫い方ごとに分けて作ります。ブロックには次の種類があります。</p>
+    <div class="tw"><table>
+      <tr><th>種類</th><th>どんなものか</th></tr>
+      <tr><td class="k">面</td><td>中を糸で埋める、閉じた形です。</td></tr>
+      <tr><td class="k">柱</td><td>決まった幅の帯を縫う線です。初めはサテンで縫います。枝や細いふちに使います。</td></tr>
+      <tr><td class="k">線</td><td>細い線をなぞって縫います。</td></tr>
+      <tr><td class="k">文字</td><td>文字を入れたブロックです。文字・フォント・大きさをあとから変えられます。</td></tr>
+      <tr><td class="k">帯</td><td>マニュアルパンチで作ったブロックです。左右に打った点の間を縫います。</td></tr>
+    </table></div>
+    <h3>縫い方と縫い目の言葉</h3>
+    <div class="tw"><table>
+      <tr><td class="k">タタミ</td><td>短い針目を少しずつずらしながら、列を並べて面を埋める縫い方です。広い面の基本です。</td></tr>
+      <tr><td class="k">サテン</td><td>糸を端から端まで渡す縫い方です。つやが出ます。幅 8mm くらいまでの細い所に向きます。</td></tr>
+      <tr><td class="k">走り縫い</td><td>線をなぞる縫い方です。ミシンでは針目がすき間なくつながるので、手刺しゅうのバックステッチと同じ見た目になります。</td></tr>
+      <tr><td class="k">下縫い</td><td>本番の前に、生地を押さえるために粗く縫う糸です。自動で入ります。</td></tr>
+      <tr><td class="k">引き補正</td><td>糸に引っぱられて形が縮む分だけ、形を外へ広げておく量です。初めは 0mm です。</td></tr>
+      <tr><td class="k">行の間隔</td><td>糸の列と列のすき間です。小さいほど糸が詰まります。0.2mm が標準です（ブラザーの刺しゅう糸で作られた配布データに合わせています）。</td></tr>
+    </table></div>
+    <h3>順番の言葉</h3>
+    <div class="tw"><table>
+      <tr><td class="k">重なり（レイヤー）</td><td>どの形が上に見えるか、という順番です。上の形に隠れる所は、下の形を縫いません。</td></tr>
+      <tr><td class="k">縫う順</td><td>ミシンが縫う順番です。重なりとは別に決められます。</td></tr>
+      <tr><td class="k">糸替え</td><td>糸の色を替えることです。そのたびにミシンが止まるので、少ないほど楽です。</td></tr>
+    </table></div>
+    <h3>ファイルの言葉</h3>
+    <div class="tw"><table>
+      <tr><td class="k">PES</td><td>ブラザーのミシンで読める刺繍データです（.pes）。針の位置と糸の色だけが入っています。</td></tr>
+      <tr><td class="k">作業データ<br>（.stitch）</td><td>このツールの保存ファイルです。形・縫い方・下絵まで全部入っています。続きを直すときに使います。</td></tr>
+      <tr><td class="k">刺繍枠</td><td>生地を張る枠です。デザインは枠の中に収めます。家庭用ならまず 10×10cm です。</td></tr>
+    </table></div>
+    <p class="warn">PES には形や縫い方の設定が残りません。あとで直すつもりなら、PES といっしょに作業データも保存してください。</p>
+    <p class="back"><a href="#toc">目次へ</a></p>
+  </section>
+
+  <!-- 3 -->
+  <section id="first">
+    <h2><span class="no">3</span>はじめての1枚（見本で練習）</h2>
+    <p>用意された見本（鳥のワッペン）で、4つの作業をひと通り試します。10分ほどで終わります。</p>
+    <ol class="step">
+      <li><b>見本を開く</b><br>ツールを開くと「刺繍を作りはじめる」の画面が出ます。「見本を開く」を押します。この画面が出ないときは、上の「ファイル」メニューから「見本を開く（鳥のワッペン）」を選びます。
+        <img src="docs/manual/m10_start.jpg" alt="はじめの画面" width="1440" height="860" loading="lazy"><p class="cap">はじめの画面。先に「生地」と「刺繍枠」を選び、「下絵を読み込む」「作業データを開く」「見本を開く」「白紙から」のどれかを押します。</p></li>
+      <li><b>形を見る</b><br>左の一覧に「体」「羽」「くちばし」などのブロックが並びます。名前をクリックすると、そのブロックが選ばれます。</li>
+      <li><b>縫い方を変えてみる</b><br>上の「縫い方」を押し、左の一覧で「体」を選びます。右の「縫い方」の欄（「タタミ」と書かれた行）を押すと、縫い方の一覧が開きます。「サテン」を押すと縫い目が変わります。もとにもどすときは <kbd>⌘Z</kbd> を押します。</li>
+      <li><b>縫う順を見る</b><br>上の「縫い順」を押し、画面の下の「▶ 再生」を押します。ミシンと同じ順に縫い目が現れます。糸替えの所で止まるので、もう一度「▶ 再生」を押して続きを見ます。</li>
+      <li><b>書き出す</b><br>上の「書き出し」を押し、「書き出す前のチェック」を確かめます。見本では「糸が4層以上重なっている所」の注意が1件出ますが、そのまま書き出せます。「PESを書き出す（HELLO.pes）」を押すと、ファイルがダウンロードされます。</li>
+      <li><b>ミシンで縫う</b><br>ダウンロードした .pes のファイルを USB メモリなどに入れ、ミシンで読み込みます。</li>
+    </ol>
+    <p class="warn">はじめての図案は、本番と同じような生地の端切れで試し縫いをしてから縫いましょう。</p>
+    <p class="back"><a href="#toc">目次へ</a></p>
+  </section>
+
+  <!-- 4 -->
+  <section id="screen">
+    <h2><span class="no">4</span>画面の見方</h2>
+    <div class="shot">
+      <img src="docs/manual/m11_design.jpg" alt="デザインの画面" width="1440" height="860" loading="lazy">
+      <span class="pin" style="left:39.6%;top:2.4%">1</span>
+      <span class="pin" style="left:43.6%;top:2.4%">2</span>
+      <span class="pin" style="left:77.5%;top:2.4%">3</span>
+      <span class="pin" style="left:75%;top:7.2%">4</span>
+      <span class="pin" style="left:4.3%;top:50%">5</span>
+      <span class="pin" style="left:14%;top:62%">6</span>
+      <span class="pin" style="left:31%;top:62%">7</span>
+      <span class="pin" style="left:43.4%;top:14.9%">8</span>
+      <span class="pin" style="left:89%;top:86%">9</span>
+      <span class="pin" style="left:65%;top:95.5%">10</span>
+      <span class="pin" style="left:5.8%;top:92%">11</span>
+    </div>
+    <p class="cap">見本の「体」を選んだところ（デザインの画面）。</p>
+    <ol class="legend">
+      <li><b>メニュー</b>：「ファイル」「編集」「作る」「ブロック」「縫い」「表示」「ヘルプ」の7つです。</li>
+      <li><b>4つの画面</b>：「デザイン」「縫い方」「縫い順」「書き出し」です。<kbd>⌘1</kbd>〜<kbd>⌘4</kbd> でも切り替わります。</li>
+      <li><b>コマンドを検索</b>（<kbd>⌘K</kbd>）：やりたいことを言葉で探せます（例：ミラー、下縫い、色優先）。メニューの項目や右パネルの設定も出ます。</li>
+      <li><b>オプションバー</b>：いま使っている道具の設定が出ます。選択の道具でブロックを選んでいるときは、位置（X・Y）、大きさ（W・H）、「左右反転」「上下反転」「複製」、そろえるボタンが並びます。</li>
+      <li><b>道具の列</b>：「選ぶ」「作る」「縫い」「見る」に分かれています。右下に小さな三角がある道具は、長押し・右クリック・選んでいる道具のもう一度のクリックで、仲間の道具が出ます（ペンの仲間は「点を追加」「点を削除」「アンカーポイント」、長方形の仲間は「楕円」「多角形」「星」）。</li>
+      <li><b>左の一覧</b>：ブロックの一覧です。上の「ライブラリ」のタブで、保存したパーツや模様の元を開けます（<a href="#library">13章</a>）。</li>
+      <li><b>キャンバス</b>：形を作る場所です。四角い枠が刺繍枠で、枠の中心が目盛りの 0 です。上と左に定規があります。</li>
+      <li><b>表示の切り替え</b>：形・縫い目・仕上がりの見え方と、下絵・下縫いなどの表示を切り替えます（下の表）。</li>
+      <li><b>右パネル</b>：選んだものの設定です。何も選んでいないときは「作品の設定」が出ます。</li>
+      <li><b>ステータスバー</b>：いまの道具の使い方、マウスの位置、針数・糸替え・縫う時間のめやす、「注意 N件」、自動保存の時刻が出ます。</li>
+      <li><b>一覧</b>：ブロックの一覧（表）を開きます（<a href="#table">10章</a>）。</li>
+    </ol>
+
+    <h3 id="list">左の一覧（上ほど手前）</h3>
+    <ul>
+      <li>「デザイン」と「縫い方」の画面では、<b>重なり</b>の順に並びます。上にあるほど手前（上に重なる形）です。</li>
+      <li>「縫い順」の画面では、<b>縫う順</b>に並びます。上から順に縫います。糸の色ごとに見出しが付き、色ごとの針数が出ます。</li>
+      <li>行をドラッグすると並べ替えられます。行の上半分に落とすとその前、下半分に落とすとその後ろに入ります。</li>
+      <li>行にマウスを乗せると、右に鍵の印と ◉ が出ます。鍵の印でロック、◉ で縫う・縫わないを切り替えます。○ にしたブロックは表示されず、縫いもしません。</li>
+      <li>名前の右には種類と縫い方（例：面・タタミ）が出ます。「先頭」「最後」の印は、縫う順を固定したブロックです。</li>
+      <li>行をダブルクリックすると、そのブロックを画面いっぱいに表示します。右クリックでメニューが出ます。</li>
+    </ul>
+
+    <h3 id="side">右パネル（画面ごとに並びが変わる）</h3>
+    <p>ブロックを1つ選ぶと、上に名前・「種類」・「糸の色」が出ます。その下の並びは画面ごとに変わり、その画面でよく使う設定が上に来ます。</p>
+    <div class="tw"><table>
+      <tr><th>画面</th><th>並び（上から）</th></tr>
+      <tr><td class="k">デザイン</td><td>対称、重なりと配置、縫い方（1行の要約。押すと縫い方の画面へ）</td></tr>
+      <tr><td class="k">縫い方</td><td>縫い方、ふち（線）、くわしい設定、対称、重なりと配置</td></tr>
+      <tr><td class="k">縫い順</td><td>縫う順と配置、縫い方、ふち（線）、くわしい設定、対称</td></tr>
+    </table></div>
+    <ul>
+      <li>いちばん下に「ふちをサテンで縫う」「アップリケにする…」「ワッペンにする…」「設定をほかのブロックへ」のボタンがあります。出るボタンはブロックの種類で変わります。</li>
+      <li>2つ以上選ぶと「N個を選択中」になり、糸の色・縫い方・行の間隔・引き補正をまとめて変えられます。値がばらばらの欄には「混在」と出ます。</li>
+      <li>何も選んでいないときは「作品の設定」（<a href="#doc">14章</a>）、「書き出し」の画面では書き出しの設定（<a href="#export">12章</a>）が出ます。</li>
+      <li>見出しの「?」にマウスを乗せると、くわしい説明が出ます。</li>
+    </ul>
+
+    <h3 id="views">表示の切り替え</h3>
+    <div class="tw"><table>
+      <tr><th>表示</th><th>何が見えるか</th></tr>
+      <tr><td class="k">形</td><td>作った形を糸の色で塗って見せます。形を作るときに使います。</td></tr>
+      <tr><td class="k">縫い目</td><td>針の通る線を細い線で見せます。拡大しても線は太くならないので、行の間隔を確かめられます。</td></tr>
+      <tr><td class="k">仕上がり</td><td>縫い上がりに近い見た目です（<a href="#real">11章</a>）。</td></tr>
+      <tr><td class="k">下絵</td><td>下絵の画像を出す・隠す。</td></tr>
+      <tr><td class="k">下縫い</td><td>下縫いの糸を出す・隠す。</td></tr>
+      <tr><td class="k">糸の太さ・下地</td><td>仕上がりのときだけ出ます（<a href="#real">11章</a>）。</td></tr>
+      <tr><td class="k">針の点</td><td>針が落ちる点を出します。</td></tr>
+      <tr><td class="k">密度</td><td>糸が何層重なっているかを色で出します（<a href="#density">11章</a>）。</td></tr>
+    </table></div>
+    <p>画面を切り替えると、見え方も合わせて変わります。「デザイン」は形、「縫い方」と「縫い順」は縫い目、「書き出し」は仕上がりです。</p>
+
+    <h3 id="move">画面を動かす・拡大する</h3>
+    <ul>
+      <li>スクロール（トラックパッドなら2本指）で画面を動かします。<kbd>⇧</kbd> を押しながらだと横に動きます。</li>
+      <li><kbd>⌥</kbd>＋スクロール、<kbd>⌘</kbd>＋スクロール、トラックパッドのピンチで拡大・縮小します。マウスのある所を中心に拡大します。</li>
+      <li>Space を押しながらドラッグしても動かせます。道具の列の「手のひら」「ズーム」も使えます。</li>
+      <li><kbd>⌘0</kbd> か Home で全体を表示、<kbd>.</kbd>（ピリオド）で選んだものを画面いっぱいに表示します。右下の「－」「＋」「全体」でも変えられます。</li>
+    </ul>
+    <p class="back"><a href="#toc">目次へ</a></p>
+  </section>
+
+  <!-- 5 -->
+  <section id="make">
+    <h2><span class="no">5</span>形を作る</h2>
+    <p>形の作り方は大きく3つあります。下絵からまるごと自動で作る方法、下絵をなぞる方法、図形や文字で作る方法です。どの方法で作った形も、あとから点を直せます。</p>
+
+    <h3 id="underlay">下絵を読み込む</h3>
+    <ol class="step">
+      <li>はじめの画面の「下絵を読み込む」を押すか、「ファイル」メニューの「下絵を読み込む…」を選びます。画像（PNG・JPG）を画面にドロップしても読み込めます。</li>
+      <li>何も選んでいないときの右パネルの「下絵」で、大きさと位置を合わせます。</li>
+    </ol>
+    <div class="tw"><table>
+      <tr><td class="k">濃さ</td><td>下絵の濃さ（%）です。なぞりやすい濃さにします。</td></tr>
+      <tr><td class="k">大きさ</td><td>W×H を mm で入れます。縦横の比は保ちます。計算式も入れられます（例：120*0.9）。</td></tr>
+      <tr><td class="k">中心の位置</td><td>X・Y を mm で入れます。枠の中心が 0, 0 です。</td></tr>
+      <tr><td class="k">2点で長さを合わせる</td><td>下絵の上で長さの分かっている2点をクリックし、実際の長さ（mm）を入れて「合わせる」を押します。</td></tr>
+      <tr><td class="k">枠に合わせる・中央に置く</td><td>枠に収まる大きさにする・枠の中央に置く。</td></tr>
+      <tr><td class="k">下絵を固定</td><td>切ると、下絵をドラッグで動かしたり、四隅で大きさを変えたりできます。</td></tr>
+      <tr><td class="k">差し替え・外す</td><td>別の画像に替える・下絵をなくす。</td></tr>
+    </table></div>
+    <p>下絵は形を作るための見本です。縫われません。</p>
+
+    <h3 id="autopunch">下絵からまるごと作る（オートパンチ）</h3>
+    <p>下絵の色を分けて、色ごとに面のブロックを自動で作ります。色の境目がはっきりしたイラストに向きます。写真のように色がなめらかに変わる絵には向きません。</p>
+    <ol class="step">
+      <li>下絵を読み込みます。</li>
+      <li>「作る」メニューの「下絵からまるごと作る（オートパンチ）…」を選びます。下絵を読み込んだ直後に画面の下に出る「まるごと作る」を押しても開きます。</li>
+      <li>設定を決めます（下の表）。下に、分けた色と、それぞれに選んだ糸が並びます。</li>
+      <li>色ごとに、左のスイッチで縫う・縫わないを決めます。矢印の右の糸のボタンで糸を選び直せます。</li>
+      <li>「ブロックを作る」を押します。色ごとのブロックができて、縫い方の画面に切り替わります。</li>
+    </ol>
+    <div class="tw"><table>
+      <tr><td class="k">色の数</td><td>いくつの色に分けるか（2〜16）。背景も1色に数えます。</td></tr>
+      <tr><td class="k">細かい所を省く</td><td>これより小さいかけら（mm²）は、まわりの色に混ぜます。</td></tr>
+      <tr><td class="k">なめらかさ</td><td>形のふちをどれだけなめらかにするか（mm）。</td></tr>
+      <tr><td class="k">細い所はサテン</td><td>この幅より細い所はサテンにします。0 にするとサテンにしません。</td></tr>
+      <tr><td class="k">背景を縫わない</td><td>いちばん外側の背景の色を縫わない設定にします。</td></tr>
+      <tr><td class="k">ふちに線を付ける</td><td>形のふちに線を付けます。</td></tr>
+      <tr><td class="k">前に作ったものを置き換える</td><td>2回目から出ます。前回作ったブロックを消して作り直します。</td></tr>
+    </table></div>
+    <img src="docs/manual/m19_autopunch.jpg" alt="オートパンチの設定" width="1440" height="860" loading="lazy">
+    <p class="cap">オートパンチの設定。色ごとに、縫うかどうか（左のスイッチ）と使う糸（矢印の右）を選べます。</p>
+    <p class="tip">糸は下絵の色に近いものが自動で選ばれます。ただし、思った色とずれることがあります（この例では、体のオレンジが「337 アカチャイロ」になりました）。作る前に、一覧で必ず確かめてください。</p>
+
+    <h3 id="wand">色で選ぶ（<kbd>Y</kbd>）</h3>
+    <p>下絵の同じ色の所を、そのまま1つの面にします。</p>
+    <ol class="step">
+      <li>道具の列の「色で選ぶ」を押します。</li>
+      <li>下絵の色をクリックします。近い色の範囲が白い線で囲まれます。<kbd>⇧</kbd>＋クリックで範囲を足せます。</li>
+      <li>範囲が思ったとおりでなければ、オプションバーで「色の幅」「つながった所だけ」「穴を埋める」「細かい所を省く」を変えます。</li>
+      <li>「面にする Enter」を押します（Enter でも同じ）。糸は近い色が自動で選ばれます。「輪郭を線に」を押すと、ふちの線になります。「やめる」か Esc で中止します。</li>
+    </ol>
+    <img src="docs/manual/m18_wand.jpg" alt="色で選ぶ" width="1440" height="860" loading="lazy">
+    <p class="cap">鳥の体の色をクリックしたところ。上のオプションバーに範囲の設定と「面にする Enter」、右パネルに下絵の設定が出ています。</p>
+
+    <h3 id="pen">ペン（<kbd>P</kbd>）</h3>
+    <ul>
+      <li>クリックすると角の点、ドラッグすると曲線の点を打ちます。<kbd>⌥</kbd>＋ドラッグで片側のハンドルだけを動かせます。</li>
+      <li>最初の点をクリックすると形が閉じて<b>面</b>になります。最初の点に重なると、緑の輪と「クリックで閉じる」が出ます。</li>
+      <li>閉じずに Enter で終えると<b>線</b>になります。Esc でも、そこまでで終えます。</li>
+      <li>Backspace で最後の点を1つもどします。描いている途中の <kbd>⌘Z</kbd> も、最後の点だけを消します。</li>
+      <li>選んだ線の端点をクリックすると、続きを描けます。</li>
+      <li>オプションバーの「作るもの」で面か線を選べます。「線の太さ」が 0 なら細い線（走り縫い）です。0.8mm 以上にすると、その太さのサテンの線（柱）になります。</li>
+    </ul>
+    <img src="docs/manual/m20_pen.jpg" alt="ペンで描いているところ" width="1440" height="860" loading="lazy">
+    <p class="cap">ペンで描いている途中。最初の点に重なると緑の輪と「クリックで閉じる」が出ます。</p>
+
+    <h3 id="shapes">図形（長方形・楕円・多角形・星）</h3>
+    <ul>
+      <li>長方形（<kbd>M</kbd>）・楕円（<kbd>L</kbd>）・多角形（<kbd>⇧M</kbd>）・星（<kbd>⇧L</kbd>）は、ドラッグで描きます。楕円・多角形・星は長方形の仲間の道具です。道具の列の「長方形」を長押しか右クリックして選びます。</li>
+      <li>長方形と楕円は、<kbd>⇧</kbd> を押しながらで正方形・正円、<kbd>⌥</kbd> を押しながらで中心から描けます。</li>
+      <li>多角形と星は中心から描きます。<kbd>⇧</kbd> を押しながらでまっすぐ立ちます。</li>
+      <li>オプションバーで、長方形は「角の丸み」、多角形は「辺の数」、星は「角の数」「へこみ」を決めます。辺の数と角の数は、描いている途中に ↑↓ でも変えられます。</li>
+      <li>オプションバーの「作るもの」で面か線を選べます。</li>
+    </ul>
+
+    <h3 id="lasso">投げ縄（<kbd>Q</kbd>）と柱（<kbd>C</kbd>）</h3>
+    <ul>
+      <li><b>投げ縄</b>：マウスでなぞって囲み、離すと面になります。オプションバーの「なめらかさ」で線のなめらかさを決めます。</li>
+      <li><b>柱</b>：帯の中心の線を、ペンと同じ要領で描いて Enter で決めます。幅はオプションバーの「幅」で決めます。枝・茎・細いふち向きです。</li>
+    </ul>
+
+    <h3 id="punch">マニュアルパンチ（<kbd>K</kbd>）</h3>
+    <p>刺しゅうPRO（PE-DESIGN）のマニュアルパンチと同じ作り方で、点を打ってデータを作ります。オプションバーで4つのモードを選びます。道具を使っている間は、キーでも切り替えられます。</p>
+    <div class="tw"><table>
+      <tr><td class="k">直線ブロック（Z）</td><td>帯の左右を交互にクリックします。1-2、3-4 … の組が縫い方向線になり、それに沿って縫います。</td></tr>
+      <tr><td class="k">曲線ブロック（X）</td><td>打ち方は直線ブロックと同じです。帯のふちが曲線でつながります。</td></tr>
+      <tr><td class="k">走り（V）</td><td>クリックした点を結んで走り縫いにします。</td></tr>
+      <tr><td class="k">送り（B）</td><td>縫わずに針を動かす道すじです。ここで糸を切ります。</td></tr>
+    </table></div>
+    <ul>
+      <li>Enter かダブルクリックで確定します。右クリックか Backspace で1点もどします。Esc で中止します。</li>
+      <li>できた帯は、ダイレクト選択で点を動かせます。「点を追加」の道具（<kbd>+</kbd>）で線の上をクリックすると、縫い方向線を足せます。</li>
+      <li>帯の縫い方はタタミかサテンです。</li>
+    </ul>
+
+    <h3 id="text">文字（<kbd>T</kbd>）</h3>
+    <ol class="step">
+      <li>道具の列の「文字」を選び、文字を置きたい所をクリックします。「Text」という文字が置かれます。</li>
+      <li>右パネルの「文字」の欄で、入れたい言葉に書き換えます。改行すると2行以上にできます。</li>
+      <li>「フォント」「大きさ」「字間」を決めます。「太字」は初めからオンです。</li>
+    </ol>
+    <ul>
+      <li><b>並べ方</b>：「まっすぐ」「円の上」「円の下」から選びます。「円の上」は左から右へ外向きに、「円の下」は左から右へ内向きに並びます（ワッペンの下側の文字）。</li>
+      <li>円の上・下のときは「円の半径」と「円の中心」（X・Y）を決めます。円の図形と同じ中心にすると、円に沿って並びます。半径を変えても円の中心は動きません。</li>
+      <li>「まっすぐ」のときは「縦書き」を選べます。縦書きか2行以上のときは「行間」も出ます。</li>
+      <li>縫い方は「サテン」（初め）・「タタミ」・「走り縫い」です。サテンの文字は、線ごとに線と直角に糸を渡します。角度や向き線を自分で変えたときは、その向きで縫います。</li>
+      <li>文字の道具で、置いてある文字をクリックするとその文字を選びます。文字をダブルクリックすると、文字の欄に移ります。</li>
+    </ul>
+    <p class="tip">文字の大きさの目安は、小文字を含むなら 6.2mm 以上、大文字だけなら 5mm 以上です。線の太さがそろったゴシック体が縫いやすく、明朝体の細い所は縫えずに消えることがあります。</p>
+    <img src="docs/manual/m22_text.jpg" alt="円の上に並べた文字" width="1440" height="860" loading="lazy">
+    <p class="cap">円の上に並べた文字（仕上がりの表示）。右パネルに「並べ方」「円の半径」「円の中心」が出ています。</p>
+
+    <h3 id="import">SVG・PES の読み込み</h3>
+    <ul>
+      <li><b>SVG</b>：「ファイル」メニューの「SVG を形として読み込む…」。塗りは面、太い線は柱、細い線は走り縫いになります。色は一番近い糸が選ばれます。mm の大きさを保ち、枠に入らないときは縮めます。2つ以上の形はグループになります。</li>
+      <li><b>PES</b>：「ファイル」メニューの「PES を読み込む…」。色ごとに「読み込んだ縫い目」のブロックになり、1つのグループにまとまります。形や縫い方は変えられませんが、糸の色・縫う順・位置は変えられます。大きさは 90〜110% までにしてください。「ワッペンにする…」で囲むこともできます。</li>
+      <li>ファイルを画面にドロップしても読み込めます。画像は下絵、SVG は形、PES は縫い目、作業データ（.stitch）は作業として開きます。</li>
+    </ul>
+
+    <h3 id="edit">点を直す（点の編集）</h3>
+    <ul>
+      <li>ブロックをダブルクリックすると点の編集（ダイレクト選択）になります。選んで Enter を押しても同じです。Esc で選択の道具にもどります。</li>
+      <li>点やハンドルをドラッグして動かします。線をドラッグすると曲がります。</li>
+      <li><kbd>⌥</kbd>＋点をドラッグでハンドルを出します。点をダブルクリックすると角と曲線が切り替わります。<kbd>⌥</kbd>＋ハンドルをドラッグで片側だけ動かします。</li>
+      <li>オプションバーの「角・曲線」「点を消す」「すべての点を選ぶ」も使えます。</li>
+      <li>ペンの仲間の道具：「点を追加」（<kbd>+</kbd>）は線の上をクリックして点を足します。「点を削除」（<kbd>-</kbd>）は点をクリックして消します。「アンカーポイント」（<kbd>⇧C</kbd>）は点からドラッグでハンドルを出し、クリックで角にします。</li>
+      <li><kbd>⌘J</kbd> で、開いた線の端点どうしをつなぎます。1本の線なら閉じます。</li>
+      <li>右パネルの「種類」で、面・柱・線を切り替えられます。面を柱にすると、外周に沿うサテンの帯になります（輪の形なら輪の真ん中を通る帯）。</li>
+    </ul>
+    <img src="docs/manual/m21_direct.jpg" alt="点の編集" width="1440" height="860" loading="lazy">
+    <p class="cap">「体」の点の編集。四角が点、丸がハンドルの先です。上のオプションバーに「点の編集」と使えるボタンが出ます。</p>
+
+    <h3 id="grs">動かす・回す・大きさを変える</h3>
+    <ul>
+      <li>選択の道具（<kbd>V</kbd>）でブロックをドラッグすると動きます。何もない所からドラッグすると、囲んだものを選べます。<kbd>⇧</kbd>＋クリックで選ぶものを足せます。</li>
+      <li>オプションバーの X・Y・W・H に数値（mm）を入れると、位置と大きさが変わります。</li>
+      <li><kbd>G</kbd>（移動）・<kbd>R</kbd>（回転）・<kbd>S</kbd>（拡大縮小）を押すと、マウスに合わせて変わります。クリックか Enter で確定、Esc か右クリックで取り消します。
+        <ul>
+          <li>途中で X か Y を押すと、その向きだけに動きます。</li>
+          <li>途中で数字を入れると、その量にします（移動は mm、回転は度、拡大は倍率）。</li>
+          <li>途中で <kbd>⇧</kbd> を押すと細かく動きます。</li>
+          <li>点の編集で点を選んで S → 0 → X と押すと、点の X の位置がそろいます（Y も同じ）。</li>
+        </ul></li>
+      <li><kbd>⇧D</kbd> で複製して、そのまま動かせます。矢印キーで 0.1mm（<kbd>⇧</kbd> で 1mm）ずつ動きます。</li>
+      <li>オプションバーの「左右反転」「上下反転」で反転します（文字は反転できません）。</li>
+      <li><kbd>H</kbd> で選んだものを隠し、<kbd>⌥H</kbd> ですべて表示します。隠したブロックも縫われます。縫わないときは、左の一覧の ◉ を ○ にします。</li>
+    </ul>
+    <p class="back"><a href="#toc">目次へ</a></p>
+  </section>
+
+  <!-- 6 -->
+  <section id="stitch">
+    <h2><span class="no">6</span>縫い方</h2>
+    <h3 id="types-pick">縫い方の選び方</h3>
+    <ol class="step">
+      <li>上の「縫い方」を押し、ブロックを選びます。</li>
+      <li>右パネルの「縫い方」に、いまの縫い方が説明つきで1行出ています。その行（右端に「変える」）を押すと、縫い方の一覧が開きます。</li>
+      <li>一覧は「基本」「流れに沿う」「手刺しゅう風」「模様・質感」の4つに分かれています。カードを押すと縫い方が変わり、一覧は閉じます。</li>
+    </ol>
+    <p>「おすすめ」の印は、形の大きさから選んだめやすです。細い面（8mm 未満）はサテン、広い面はタタミになります。柱・線・文字は種類が少ないので、カードがそのまま並びます。</p>
+    <img src="docs/manual/m12_stitch.jpg" alt="縫い方の一覧" width="1440" height="860" loading="lazy">
+    <p class="cap">縫い方の画面で「体」を選び、縫い方の一覧を開いたところ。ピンクの線が糸の向き（向き線）、緑の「入」が縫い始め、赤の「出」が縫い終わりです。</p>
+
+    <h3 id="types">縫い方の一覧</h3>
+    <div class="tw"><table class="types">
+      <tr class="grp"><td colspan="3">面：基本</td></tr>
+      <tr><td class="sv"><svg aria-hidden="true" viewBox="0 0 56 34"><rect width="56" height="34" rx="4" fill="var(--panel)"/><clipPath id="mc-tatami-1"><rect width="56" height="34" rx="4"/></clipPath><path d="M-1.5,4h11M12.5,4h11M26.5,4h11M40.5,4h11M54.5,4h11M-5,8h11M9,8h11M23,8h11M37,8h11M51,8h11M-8.5,12h11M5.5,12h11M19.5,12h11M33.5,12h11M47.5,12h11M2,16h11M16,16h11M30,16h11M44,16h11M-1.5,20h11M12.5,20h11M26.5,20h11M40.5,20h11M54.5,20h11M-5,24h11M9,24h11M23,24h11M37,24h11M51,24h11M-8.5,28h11M5.5,28h11M19.5,28h11M33.5,28h11M47.5,28h11M2,32h11M16,32h11M30,32h11M44,32h11" clip-path="url(#mc-tatami-1)" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></td><td class="nm">タタミ</td><td>短い針目を少しずつずらして面を埋めます。広い面全般に使う、いちばん基本の縫い方です。</td></tr>
+      <tr><td class="sv"><svg aria-hidden="true" viewBox="0 0 56 34"><rect width="56" height="34" rx="4" fill="var(--panel)"/><clipPath id="mc-satin-1"><rect width="56" height="34" rx="4"/></clipPath><path d="M-10,2L-22,34M-6.8,2L-18.8,34M-3.6,2L-15.6,34M-0.4,2L-12.4,34M2.8,2L-9.2,34M6,2L-6,34M9.2,2L-2.8,34M12.4,2L0.4,34M15.6,2L3.6,34M18.8,2L6.8,34M22,2L10,34M25.2,2L13.2,34M28.4,2L16.4,34M31.6,2L19.6,34M34.8,2L22.8,34M38,2L26,34M41.2,2L29.2,34M44.4,2L32.4,34M47.6,2L35.6,34M50.8,2L38.8,34M54,2L42,34M57.2,2L45.2,34M60.4,2L48.4,34M63.6,2L51.6,34M66.8,2L54.8,34" clip-path="url(#mc-satin-1)" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></td><td class="nm">サテン</td><td>端から端へ糸を渡します。つやが出ます。幅 8mm くらいまでの細い面向きです（<a href="#fillsatin">面のサテンの注意</a>）。</td></tr>
+      <tr class="grp"><td colspan="3">面：流れに沿う</td></tr>
+      <tr><td class="sv"><svg aria-hidden="true" viewBox="0 0 56 34"><rect width="56" height="34" rx="4" fill="var(--panel)"/><clipPath id="mc-contour-1"><rect width="56" height="34" rx="4"/></clipPath><path d="M5,3h46v28h-46ZM10,6h36v22h-36ZM15,9h26v16h-26ZM20,12h16v10h-16ZM25,15h6v4h-6Z" clip-path="url(#mc-contour-1)" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></td><td class="nm">輪郭に沿う</td><td>形のふちに沿って、内側へ何周も縫います。丸い形や、ふちを強調したいときに。</td></tr>
+      <tr><td class="sv"><svg aria-hidden="true" viewBox="0 0 56 34"><rect width="56" height="34" rx="4" fill="var(--panel)"/><clipPath id="mc-spiral-1"><rect width="56" height="34" rx="4"/></clipPath><path d="M28,17L29.5,17L29.82,17.54L29.66,18.24L28.91,18.89L27.62,19.31L25.99,19.29L24.37,18.74L23.14,17.66L22.67,16.21L23.22,14.63L24.84,13.25L27.36,12.39L30.39,12.3L33.39,13.12L35.75,14.79L36.92,17.1L36.54,19.66L34.49,22L31.02,23.64L26.63,24.21L22.08,23.49L18.21,21.51L15.82,18.52L15.47,15L17.39,11.56L21.4,8.86L26.92,7.45L33.02,7.67L38.63,9.61L42.69,13.02L44.34,17.37L43.14,21.92L39.13,25.86L32.88,28.44L25.39,29.1L17.96,27.61L11.92,24.14L8.46,19.21L8.33,13.62L11.72,8.36L18.19,4.4L26.72,2.5L35.88,3.1L44.04,6.21L49.71,11.39L51.74,17.8L49.63,24.33L43.58,29.83L34.5,33.27L23.91,33.95L13.62,31.64L5.5,26.64L1.07,19.73L1.26,12.09L6.21,5.04L15.2,-0.14L26.77,-2.46L38.97,-1.41L49.63,2.94L56.81,9.93L59.13,18.4L56.01,26.89L47.83,33.91L35.88,38.15L22.18,38.78L9.08,35.57L-1.05,28.99L-6.35,20.1L-5.74,10.39L0.86,1.58" clip-path="url(#mc-spiral-1)" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></td><td class="nm">うず巻き</td><td>外から内へ、1本のうず巻きで縫います。</td></tr>
+      <tr><td class="sv"><svg aria-hidden="true" viewBox="0 0 56 34"><rect width="56" height="34" rx="4" fill="var(--panel)"/><clipPath id="mc-radial-1"><rect width="56" height="34" rx="4"/></clipPath><path d="M28,17L60,17M28,17L58.91,25.28M28,17L55.71,33M28,17L50.63,39.63M28,17L44,44.71M28,17L36.28,47.91M28,17L28,49M28,17L19.72,47.91M28,17L12,44.71M28,17L5.37,39.63M28,17L0.29,33M28,17L-2.91,25.28M28,17L-4,17M28,17L-2.91,8.72M28,17L0.29,1M28,17L5.37,-5.63M28,17L12,-10.71M28,17L19.72,-13.91M28,17L28,-15M28,17L36.28,-13.91M28,17L44,-10.71M28,17L50.63,-5.63M28,17L55.71,1M28,17L58.91,8.72" clip-path="url(#mc-radial-1)" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></td><td class="nm">放射</td><td>中心から外へ、放射状に縫います。花の中心や光の表現に。</td></tr>
+      <tr><td class="sv"><svg aria-hidden="true" viewBox="0 0 56 34"><rect width="56" height="34" rx="4" fill="var(--panel)"/><clipPath id="mc-circles-1"><rect width="56" height="34" rx="4"/></clipPath><path d="M31,17a3,3 0 1,0 0,0.01M35,17a7,7 0 1,0 0,0.01M39,17a11,11 0 1,0 0,0.01M43,17a15,15 0 1,0 0,0.01M47,17a19,19 0 1,0 0,0.01M51,17a23,23 0 1,0 0,0.01M55,17a27,27 0 1,0 0,0.01M59,17a31,31 0 1,0 0,0.01M63,17a35,35 0 1,0 0,0.01M67,17a39,39 0 1,0 0,0.01" clip-path="url(#mc-circles-1)" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></td><td class="nm">同心円</td><td>中心から同じ間隔の円を重ねて縫います。入口を「指定」にすると、その点が円の中心になります。</td></tr>
+      <tr class="grp"><td colspan="3">面：手刺しゅう風</td></tr>
+      <tr><td class="sv"><svg aria-hidden="true" viewBox="0 0 56 34"><rect width="56" height="34" rx="4" fill="var(--panel)"/><clipPath id="mc-stem-1"><rect width="56" height="34" rx="4"/></clipPath><path d="M-5,6.6L4,3.4M0,6.6L9,3.4M5,6.6L14,3.4M10,6.6L19,3.4M15,6.6L24,3.4M20,6.6L29,3.4M25,6.6L34,3.4M30,6.6L39,3.4M35,6.6L44,3.4M40,6.6L49,3.4M45,6.6L54,3.4M50,6.6L59,3.4M55,6.6L64,3.4M-3,12.6L6,9.4M2,12.6L11,9.4M7,12.6L16,9.4M12,12.6L21,9.4M17,12.6L26,9.4M22,12.6L31,9.4M27,12.6L36,9.4M32,12.6L41,9.4M37,12.6L46,9.4M42,12.6L51,9.4M47,12.6L56,9.4M52,12.6L61,9.4M57,12.6L66,9.4M-5,18.6L4,15.4M0,18.6L9,15.4M5,18.6L14,15.4M10,18.6L19,15.4M15,18.6L24,15.4M20,18.6L29,15.4M25,18.6L34,15.4M30,18.6L39,15.4M35,18.6L44,15.4M40,18.6L49,15.4M45,18.6L54,15.4M50,18.6L59,15.4M55,18.6L64,15.4M-3,24.6L6,21.4M2,24.6L11,21.4M7,24.6L16,21.4M12,24.6L21,21.4M17,24.6L26,21.4M22,24.6L31,21.4M27,24.6L36,21.4M32,24.6L41,21.4M37,24.6L46,21.4M42,24.6L51,21.4M47,24.6L56,21.4M52,24.6L61,21.4M57,24.6L66,21.4M-5,30.6L4,27.4M0,30.6L9,27.4M5,30.6L14,27.4M10,30.6L19,27.4M15,30.6L24,27.4M20,30.6L29,27.4M25,30.6L34,27.4M30,30.6L39,27.4M35,30.6L44,27.4M40,30.6L49,27.4M45,30.6L54,27.4M50,30.6L59,27.4M55,30.6L64,27.4" clip-path="url(#mc-stem-1)" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></td><td class="nm">ステム</td><td>針目を半分ずつ重ねたロープ状の線を並べて埋めます。「行の並べ方」で向き線に沿うか、ふちに沿うかを選びます。</td></tr>
+      <tr><td class="sv"><svg aria-hidden="true" viewBox="0 0 56 34"><rect width="56" height="34" rx="4" fill="var(--panel)"/><clipPath id="mc-longshort-1"><rect width="56" height="34" rx="4"/></clipPath><path d="M1,1V13M1,15V26M1,28V33M3.4,1V8M3.4,10V21M3.4,23V33M5.8,1V13M5.8,15V26M5.8,28V33M8.2,1V8M8.2,10V21M8.2,23V33M10.6,1V13M10.6,15V26M10.6,28V33M13,1V8M13,10V21M13,23V33M15.4,1V13M15.4,15V26M15.4,28V33M17.8,1V8M17.8,10V21M17.8,23V33M20.2,1V13M20.2,15V26M20.2,28V33M22.6,1V8M22.6,10V21M22.6,23V33M25,1V13M25,15V26M25,28V33M27.4,1V8M27.4,10V21M27.4,23V33M29.8,1V13M29.8,15V26M29.8,28V33M32.2,1V8M32.2,10V21M32.2,23V33M34.6,1V13M34.6,15V26M34.6,28V33M37,1V8M37,10V21M37,23V33M39.4,1V13M39.4,15V26M39.4,28V33M41.8,1V8M41.8,10V21M41.8,23V33M44.2,1V13M44.2,15V26M44.2,28V33M46.6,1V8M46.6,10V21M46.6,23V33M49,1V13M49,15V26M49,28V33M51.4,1V8M51.4,10V21M51.4,23V33M53.8,1V13M53.8,15V26M53.8,28V33" clip-path="url(#mc-longshort-1)" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></td><td class="nm">ロング＆ショート</td><td>長い針と短い針を交互に並べ、帯の境目をかみ合わせます。色を重ねるぼかしに向きます。</td></tr>
+      <tr><td class="sv"><svg aria-hidden="true" viewBox="0 0 56 34"><rect width="56" height="34" rx="4" fill="var(--panel)"/><clipPath id="mc-fishbone-1"><rect width="56" height="34" rx="4"/></clipPath><path d="M6,4L31,-4M50,4L25,-4M6,7L31,-1M50,7L25,-1M6,10L31,2M50,10L25,2M6,13L31,5M50,13L25,5M6,16L31,8M50,16L25,8M6,19L31,11M50,19L25,11M6,22L31,14M50,22L25,14M6,25L31,17M50,25L25,17M6,28L31,20M50,28L25,20M6,31L31,23M50,31L25,23M6,34L31,26M50,34L25,26M6,37L31,29M50,37L25,29M6,40L31,32M50,40L25,32M6,43L31,35M50,43L25,35M6,46L31,38M50,46L25,38M28,0V34" clip-path="url(#mc-fishbone-1)" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></td><td class="nm">フィッシュボーン</td><td>葉っぱの縫い方です。1本目の向き線を背骨にして、左右から斜めに交差させます。</td></tr>
+      <tr><td class="sv"><svg aria-hidden="true" viewBox="0 0 56 34"><rect width="56" height="34" rx="4" fill="var(--panel)"/><clipPath id="mc-flame-1"><rect width="56" height="34" rx="4"/></clipPath><path d="M1,-7V3M1,5V15M1,17V27M1,29V39M3.2,-4.8V5.2M3.2,7.2V17.2M3.2,19.2V29.2M3.2,31.2V41.2M5.4,-2.6V7.4M5.4,9.4V19.4M5.4,21.4V31.4M5.4,33.4V43.4M7.6,-1.6V8.4M7.6,10.4V20.4M7.6,22.4V32.4M7.6,34.4V44.4M9.8,-3.8V6.2M9.8,8.2V18.2M9.8,20.2V30.2M9.8,32.2V42.2M12,-6V4M12,6V16M12,18V28M12,30V40M14.2,-7.8V2.2M14.2,4.2V14.2M14.2,16.2V26.2M14.2,28.2V38.2M16.4,-5.6V4.4M16.4,6.4V16.4M16.4,18.4V28.4M16.4,30.4V40.4M18.6,-3.4V6.6M18.6,8.6V18.6M18.6,20.6V30.6M18.6,32.6V42.6M20.8,-1.2V8.8M20.8,10.8V20.8M20.8,22.8V32.8M20.8,34.8V44.8M23,-3V7M23,9V19M23,21V31M23,33V43M25.2,-5.2V4.8M25.2,6.8V16.8M25.2,18.8V28.8M25.2,30.8V40.8M27.4,-7.4V2.6M27.4,4.6V14.6M27.4,16.6V26.6M27.4,28.6V38.6M29.6,-6.4V3.6M29.6,5.6V15.6M29.6,17.6V27.6M29.6,29.6V39.6M31.8,-4.2V5.8M31.8,7.8V17.8M31.8,19.8V29.8M31.8,31.8V41.8M34,-2V8M34,10V20M34,22V32M34,34V44M36.2,-2.2V7.8M36.2,9.8V19.8M36.2,21.8V31.8M36.2,33.8V43.8M38.4,-4.4V5.6M38.4,7.6V17.6M38.4,19.6V29.6M38.4,31.6V41.6M40.6,-6.6V3.4M40.6,5.4V15.4M40.6,17.4V27.4M40.6,29.4V39.4M42.8,-7.2V2.8M42.8,4.8V14.8M42.8,16.8V26.8M42.8,28.8V38.8M45,-5V5M45,7V17M45,19V29M45,31V41M47.2,-2.8V7.2M47.2,9.2V19.2M47.2,21.2V31.2M47.2,33.2V43.2M49.4,-1.4V8.6M49.4,10.6V20.6M49.4,22.6V32.6M49.4,34.6V44.6M51.6,-3.6V6.4M51.6,8.4V18.4M51.6,20.4V30.4M51.6,32.4V42.4M53.8,-5.8V4.2M53.8,6.2V16.2M53.8,18.2V28.2M53.8,30.2V40.2" clip-path="url(#mc-flame-1)" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></td><td class="nm">フレイム</td><td>山形の縞になる縫い方（バルジェロ）です。「波の高さ」「波の幅」で形を変えます。</td></tr>
+      <tr><td class="sv"><svg aria-hidden="true" viewBox="0 0 56 34"><rect width="56" height="34" rx="4" fill="var(--panel)"/><clipPath id="mc-basket-1"><rect width="56" height="34" rx="4"/></clipPath><path d="M1,1.5h10M1,4h10M1,6.5h10M1,9h10M1,11.5h10M13.5,1v10M16,1v10M18.5,1v10M21,1v10M23.5,1v10M25,1.5h10M25,4h10M25,6.5h10M25,9h10M25,11.5h10M37.5,1v10M40,1v10M42.5,1v10M45,1v10M47.5,1v10M49,1.5h10M49,4h10M49,6.5h10M49,9h10M49,11.5h10M1.5,13v10M4,13v10M6.5,13v10M9,13v10M11.5,13v10M13,13.5h10M13,16h10M13,18.5h10M13,21h10M13,23.5h10M25.5,13v10M28,13v10M30.5,13v10M33,13v10M35.5,13v10M37,13.5h10M37,16h10M37,18.5h10M37,21h10M37,23.5h10M49.5,13v10M52,13v10M54.5,13v10M57,13v10M59.5,13v10M1,25.5h10M1,28h10M1,30.5h10M1,33h10M1,35.5h10M13.5,25v10M16,25v10M18.5,25v10M21,25v10M23.5,25v10M25,25.5h10M25,28h10M25,30.5h10M25,33h10M25,35.5h10M37.5,25v10M40,25v10M42.5,25v10M45,25v10M47.5,25v10M49,25.5h10M49,28h10M49,30.5h10M49,33h10M49,35.5h10" clip-path="url(#mc-basket-1)" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></td><td class="nm">かご編み</td><td>縦と横の短いサテンを市松に並べます。かごの編み目のように見えます。</td></tr>
+      <tr class="grp"><td colspan="3">面：模様・質感</td></tr>
+      <tr><td class="sv"><svg aria-hidden="true" viewBox="0 0 56 34"><rect width="56" height="34" rx="4" fill="var(--panel)"/><clipPath id="mc-motif-1"><rect width="56" height="34" rx="4"/></clipPath><path d="M0,2l5,4-5,4-5-4zM14,2l5,4-5,4-5-4zM28,2l5,4-5,4-5-4zM42,2l5,4-5,4-5-4zM56,2l5,4-5,4-5-4zM7,12l5,4-5,4-5-4zM21,12l5,4-5,4-5-4zM35,12l5,4-5,4-5-4zM49,12l5,4-5,4-5-4zM0,22l5,4-5,4-5-4zM14,22l5,4-5,4-5-4zM28,22l5,4-5,4-5-4zM42,22l5,4-5,4-5-4zM56,22l5,4-5,4-5-4z" clip-path="url(#mc-motif-1)" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></td><td class="nm">模様</td><td>選んだ模様の元（<a href="#library">ライブラリ</a>）をレンガ積みに並べて面を埋めます。</td></tr>
+      <tr><td class="sv"><svg aria-hidden="true" viewBox="0 0 56 34"><rect width="56" height="34" rx="4" fill="var(--panel)"/><clipPath id="mc-program-1"><rect width="56" height="34" rx="4"/></clipPath><path d="M-20.6,2H-11.4M-9.8,2H-6.2M-4.6,2H4.6M6.2,2H9.8M11.4,2H20.6M22.2,2H25.8M27.4,2H36.6M38.2,2H41.8M43.4,2H52.6M54.2,2H57.8M59.4,2H68.6M-17.9,5H-14.1M-12.5,5H-3.5M-1.9,5H1.9M3.5,5H12.5M14.1,5H17.9M19.5,5H28.5M30.1,5H33.9M35.5,5H44.5M46.1,5H49.9M51.5,5H60.5M62.1,5H65.9M-15.2,8H-0.8M0.8,8H15.2M16.8,8H31.2M32.8,8H47.2M48.8,8H63.2M-17.9,11H-14.1M-12.5,11H-3.5M-1.9,11H1.9M3.5,11H12.5M14.1,11H17.9M19.5,11H28.5M30.1,11H33.9M35.5,11H44.5M46.1,11H49.9M51.5,11H60.5M62.1,11H65.9M-20.6,14H-11.4M-9.8,14H-6.2M-4.6,14H4.6M6.2,14H9.8M11.4,14H20.6M22.2,14H25.8M27.4,14H36.6M38.2,14H41.8M43.4,14H52.6M54.2,14H57.8M59.4,14H68.6M-21.5,17H-10.5M-8.9,17H-7.1M-5.5,17H5.5M7.1,17H8.9M10.5,17H21.5M23.1,17H24.9M26.5,17H37.5M39.1,17H40.9M42.5,17H53.5M55.1,17H56.9M58.5,17H69.5M-18.8,20H-13.2M-11.6,20H-4.4M-2.8,20H2.8M4.4,20H11.6M13.2,20H18.8M20.4,20H27.6M29.2,20H34.8M36.4,20H43.6M45.2,20H50.8M52.4,20H59.6M61.2,20H66.8M-16.1,23H-15.9M-14.3,23H-1.7M-0.1,23H0.1M1.7,23H14.3M15.9,23H16.1M17.7,23H30.3M31.9,23H32.1M33.7,23H46.3M47.9,23H48.1M49.7,23H62.3M63.9,23H64.1M-17,26H-15M-13.4,26H-2.6M-1,26H1M2.6,26H13.4M15,26H17M18.6,26H29.4M31,26H33M34.6,26H45.4M47,26H49M50.6,26H61.4M63,26H65M-19.7,29H-12.3M-10.7,29H-5.3M-3.7,29H3.7M5.3,29H10.7M12.3,29H19.7M21.3,29H26.7M28.3,29H35.7M37.3,29H42.7M44.3,29H51.7M53.3,29H58.7M60.3,29H67.7M-22.4,32H-9.6M-8,32H-8M-6.4,32H6.4M8,32H8M9.6,32H22.4M24,32H24M25.6,32H38.4M41.6,32H54.4M57.6,32H70.4" clip-path="url(#mc-program-1)" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></td><td class="nm">織り柄</td><td>針穴の位置をそろえて、ひし形・波・レンガ・市松・うろこの柄を浮き出させます。行の間隔が狭く、針目が長いほど柄がはっきりします。</td></tr>
+      <tr><td class="sv"><svg aria-hidden="true" viewBox="0 0 56 34"><rect width="56" height="34" rx="4" fill="var(--panel)"/><clipPath id="mc-zigzagf-1"><rect width="56" height="34" rx="4"/></clipPath><path d="M-2,2L4,5L8,2L12,5L16,2L20,5L24,2L28,5L32,2L36,5L40,2L44,5L48,2L52,5L56,2L60,5L64,2M-2,7L4,10L8,7L12,10L16,7L20,10L24,7L28,10L32,7L36,10L40,7L44,10L48,7L52,10L56,7L60,10L64,7M-2,12L4,15L8,12L12,15L16,12L20,15L24,12L28,15L32,12L36,15L40,12L44,15L48,12L52,15L56,12L60,15L64,12M-2,17L4,20L8,17L12,20L16,17L20,20L24,17L28,20L32,17L36,20L40,17L44,20L48,17L52,20L56,17L60,20L64,17M-2,22L4,25L8,22L12,25L16,22L20,25L24,22L28,25L32,22L36,25L40,22L44,25L48,22L52,25L56,22L60,25L64,22M-2,27L4,30L8,27L12,30L16,27L20,30L24,27L28,30L32,27L36,30L40,27L44,30L48,27L52,30L56,27L60,30L64,27M-2,32L4,35L8,32L12,35L16,32L20,35L24,32L28,35L32,32L36,35L40,32L44,35L48,32L52,35L56,32L60,35L64,32M-2,37L4,40L8,37L12,40L16,37L20,40L24,37L28,40L32,37L36,40L40,37L44,40L48,37L52,40L56,37L60,40L64,37" clip-path="url(#mc-zigzagf-1)" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></td><td class="nm">ジグザグ</td><td>ジグザグの線を並べて埋めます。「山の高さ」「山の幅」で形を変えます。</td></tr>
+      <tr><td class="sv"><svg aria-hidden="true" viewBox="0 0 56 34"><rect width="56" height="34" rx="4" fill="var(--panel)"/><clipPath id="mc-stipple-1"><rect width="56" height="34" rx="4"/></clipPath><path d="M5,5L14,22L23,5L11,25L19,5L6,16L36,20L29,21L31,9L4,28L15,27L18,22L28,14L42,10L49,5L11,27L13,13L45,29L17,15L39,15L39,13L45,5L6,18L30,28L15,29L7,25L14,22L23,5L11,25L19,5L6,16L36,20L29,21L31,9L4,28L15,27L18,22L28,14L42,10L49,5L11,27" clip-path="url(#mc-stipple-1)" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></td><td class="nm">蛇行</td><td>曲がりくねった1本の線で埋めます（スティップリング）。キルトやワッペンの背景向きです。「別の形にする」で線の形が変わります。</td></tr>
+      <tr><td class="sv"><svg aria-hidden="true" viewBox="0 0 56 34"><rect width="56" height="34" rx="4" fill="var(--panel)"/><clipPath id="mc-hatch-1"><rect width="56" height="34" rx="4"/></clipPath><path d="M-40,0L-6,34M-6,0L-40,34M-33,0L1,34M1,0L-33,34M-26,0L8,34M8,0L-26,34M-19,0L15,34M15,0L-19,34M-12,0L22,34M22,0L-12,34M-5,0L29,34M29,0L-5,34M2,0L36,34M36,0L2,34M9,0L43,34M43,0L9,34M16,0L50,34M50,0L16,34M23,0L57,34M57,0L23,34M30,0L64,34M64,0L30,34M37,0L71,34M71,0L37,34M44,0L78,34M78,0L44,34M51,0L85,34M85,0L51,34M58,0L92,34M92,0L58,34" clip-path="url(#mc-hatch-1)" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></td><td class="nm">あみ目</td><td>向きの線と、それに直角な線で網目にします。透け感が出ます。</td></tr>
+      <tr><td class="sv"><svg aria-hidden="true" viewBox="0 0 56 34"><rect width="56" height="34" rx="4" fill="var(--panel)"/><clipPath id="mc-cross-1"><rect width="56" height="34" rx="4"/></clipPath><path d="M10,3l5,5m0,-5l-5,5M17,3l5,5m0,-5l-5,5M24,3l5,5m0,-5l-5,5M38,3l5,5m0,-5l-5,5M45,3l5,5m0,-5l-5,5M52,3l5,5m0,-5l-5,5M3,10l5,5m0,-5l-5,5M17,10l5,5m0,-5l-5,5M24,10l5,5m0,-5l-5,5M31,10l5,5m0,-5l-5,5M45,10l5,5m0,-5l-5,5M52,10l5,5m0,-5l-5,5M3,17l5,5m0,-5l-5,5M10,17l5,5m0,-5l-5,5M24,17l5,5m0,-5l-5,5M31,17l5,5m0,-5l-5,5M38,17l5,5m0,-5l-5,5M52,17l5,5m0,-5l-5,5M3,24l5,5m0,-5l-5,5M10,24l5,5m0,-5l-5,5M17,24l5,5m0,-5l-5,5M31,24l5,5m0,-5l-5,5M38,24l5,5m0,-5l-5,5M45,24l5,5m0,-5l-5,5M10,31l5,5m0,-5l-5,5M17,31l5,5m0,-5l-5,5M24,31l5,5m0,-5l-5,5M38,31l5,5m0,-5l-5,5M45,31l5,5m0,-5l-5,5M52,31l5,5m0,-5l-5,5" clip-path="url(#mc-cross-1)" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></td><td class="nm">クロス</td><td>マスごとに × を縫うクロスステッチです。マスの格子は枠の中心にそろいます。</td></tr>
+      <tr class="grp"><td colspan="3">柱</td></tr>
+      <tr><td class="sv"><svg aria-hidden="true" viewBox="0 0 56 34"><rect width="56" height="34" rx="4" fill="var(--panel)"/><clipPath id="mc-satin-2"><rect width="56" height="34" rx="4"/></clipPath><path d="M-10,2L-22,34M-6.8,2L-18.8,34M-3.6,2L-15.6,34M-0.4,2L-12.4,34M2.8,2L-9.2,34M6,2L-6,34M9.2,2L-2.8,34M12.4,2L0.4,34M15.6,2L3.6,34M18.8,2L6.8,34M22,2L10,34M25.2,2L13.2,34M28.4,2L16.4,34M31.6,2L19.6,34M34.8,2L22.8,34M38,2L26,34M41.2,2L29.2,34M44.4,2L32.4,34M47.6,2L35.6,34M50.8,2L38.8,34M54,2L42,34M57.2,2L45.2,34M60.4,2L48.4,34M63.6,2L51.6,34M66.8,2L54.8,34" clip-path="url(#mc-satin-2)" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></td><td class="nm">サテン</td><td>柱の幅いっぱいに糸を渡します。柱の初めの縫い方です。</td></tr>
+      <tr><td class="sv"><svg aria-hidden="true" viewBox="0 0 56 34"><rect width="56" height="34" rx="4" fill="var(--panel)"/><clipPath id="mc-zigzag-1"><rect width="56" height="34" rx="4"/></clipPath><path d="M2,8L5.5,27L12.5,8L19.5,27L26.5,8L33.5,27L40.5,8L47.5,27L54.5,8" clip-path="url(#mc-zigzag-1)" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></td><td class="nm">ジグザグ</td><td>柱の幅をジグザグで縫います。粗く軽い線になります。</td></tr>
+      <tr><td class="sv"><svg aria-hidden="true" viewBox="0 0 56 34"><rect width="56" height="34" rx="4" fill="var(--panel)"/><clipPath id="mc-tatami-2"><rect width="56" height="34" rx="4"/></clipPath><path d="M-1.5,4h11M12.5,4h11M26.5,4h11M40.5,4h11M54.5,4h11M-5,8h11M9,8h11M23,8h11M37,8h11M51,8h11M-8.5,12h11M5.5,12h11M19.5,12h11M33.5,12h11M47.5,12h11M2,16h11M16,16h11M30,16h11M44,16h11M-1.5,20h11M12.5,20h11M26.5,20h11M40.5,20h11M54.5,20h11M-5,24h11M9,24h11M23,24h11M37,24h11M51,24h11M-8.5,28h11M5.5,28h11M19.5,28h11M33.5,28h11M47.5,28h11M2,32h11M16,32h11M30,32h11M44,32h11" clip-path="url(#mc-tatami-2)" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></td><td class="nm">タタミ</td><td>太い柱をタタミで埋めます。幅 10mm を超える柱に。</td></tr>
+      <tr><td class="sv"><svg aria-hidden="true" viewBox="0 0 56 34"><rect width="56" height="34" rx="4" fill="var(--panel)"/><clipPath id="mc-estitch-1"><rect width="56" height="34" rx="4"/></clipPath><path d="M2,26h52M4,26v-16M12,26v-16M20,26v-16M28,26v-16M36,26v-16M44,26v-16M52,26v-16" clip-path="url(#mc-estitch-1)" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></td><td class="nm">Eステッチ</td><td>くしの歯のような E 字の縫い方です。アップリケのふち向き。</td></tr>
+      <tr class="grp"><td colspan="3">線</td></tr>
+      <tr><td class="sv"><svg aria-hidden="true" viewBox="0 0 56 34"><rect width="56" height="34" rx="4" fill="var(--panel)"/><clipPath id="mc-run-1"><rect width="56" height="34" rx="4"/></clipPath><path d="M3,17h9M15,17h9M27,17h9M39,17h9M51,17h3" clip-path="url(#mc-run-1)" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></td><td class="nm">走り縫い</td><td>1本の線を縫います。線の初めの縫い方です。針目がすき間なくつながるので、手刺しゅうのバックステッチと同じ見た目になります。</td></tr>
+      <tr><td class="sv"><svg aria-hidden="true" viewBox="0 0 56 34"><rect width="56" height="34" rx="4" fill="var(--panel)"/><clipPath id="mc-triple-1"><rect width="56" height="34" rx="4"/></clipPath><path d="M3,17h9M15,17h9M27,17h9M39,17h9M51,17h3" clip-path="url(#mc-triple-1)" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/></svg></td><td class="nm">3重縫い</td><td>同じ線を3回（「重ねる回数」で5回）往復して太く見せます。</td></tr>
+      <tr><td class="sv"><svg aria-hidden="true" viewBox="0 0 56 34"><rect width="56" height="34" rx="4" fill="var(--panel)"/><clipPath id="mc-motifline-1"><rect width="56" height="34" rx="4"/></clipPath><path d="M0,2l5,4-5,4-5-4zM14,2l5,4-5,4-5-4zM28,2l5,4-5,4-5-4zM42,2l5,4-5,4-5-4zM56,2l5,4-5,4-5-4zM7,12l5,4-5,4-5-4zM21,12l5,4-5,4-5-4zM35,12l5,4-5,4-5-4zM49,12l5,4-5,4-5-4zM0,22l5,4-5,4-5-4zM14,22l5,4-5,4-5-4zM28,22l5,4-5,4-5-4zM42,22l5,4-5,4-5-4zM56,22l5,4-5,4-5-4z" clip-path="url(#mc-motifline-1)" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></td><td class="nm">模様</td><td>線に沿って模様の元を並べます。</td></tr>
+      <tr><td class="sv"><svg aria-hidden="true" viewBox="0 0 56 34"><rect width="56" height="34" rx="4" fill="var(--panel)"/><clipPath id="mc-estitch-2"><rect width="56" height="34" rx="4"/></clipPath><path d="M2,26h52M4,26v-16M12,26v-16M20,26v-16M28,26v-16M36,26v-16M44,26v-16M52,26v-16" clip-path="url(#mc-estitch-2)" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></td><td class="nm">Eステッチ</td><td>線に沿って E 字に縫います。「とげの長さ」を決めます。</td></tr>
+      <tr><td class="sv"><svg aria-hidden="true" viewBox="0 0 56 34"><rect width="56" height="34" rx="4" fill="var(--panel)"/><clipPath id="mc-straight-m"><rect width="56" height="34" rx="4"/></clipPath><path d="M3,28L18,6M18,6L32,24M32,24L52,8" clip-path="url(#mc-straight-m)" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></td><td class="nm">ストレート</td><td>描いた点から点まで1針で渡します（ストレートステッチ）。星の光や草など、まっすぐな短い線に。長い針を分ける長さより長いときだけ分けます。</td></tr>
+      <tr><td class="sv"><svg aria-hidden="true" viewBox="0 0 56 34"><rect width="56" height="34" rx="4" fill="var(--panel)"/><clipPath id="mc-stemline-m"><rect width="56" height="34" rx="4"/></clipPath><path d="M-4,19.5L6,14.5M2,19.5L12,14.5M8,19.5L18,14.5M14,19.5L24,14.5M20,19.5L30,14.5M26,19.5L36,14.5M32,19.5L42,14.5M38,19.5L48,14.5M44,19.5L54,14.5M50,19.5L60,14.5M56,19.5L66,14.5" clip-path="url(#mc-stemline-m)" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></td><td class="nm">ステム</td><td>針目を半分ずつ重ねて、ロープのようにねじれた線にします（ステムステッチ）。「針目の長さ」で決めます。</td></tr>
+      <tr><td class="sv"><svg aria-hidden="true" viewBox="0 0 56 34"><rect width="56" height="34" rx="4" fill="var(--panel)"/><clipPath id="mc-outline-m"><rect width="56" height="34" rx="4"/></clipPath><path d="M-4,14.5L6,19.5M2,14.5L12,19.5M8,14.5L18,19.5M14,14.5L24,19.5M20,14.5L30,19.5M26,14.5L36,19.5M32,14.5L42,19.5M38,14.5L48,19.5M44,14.5L54,19.5M50,14.5L60,19.5M56,14.5L66,19.5" clip-path="url(#mc-outline-m)" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></td><td class="nm">アウトライン</td><td>ステムと同じく針目を半分ずつ重ねます。重ねる側が逆なので、ねじれの向きが逆になります（アウトラインステッチ）。</td></tr>
+      <tr><td class="sv"><svg aria-hidden="true" viewBox="0 0 56 34"><rect width="56" height="34" rx="4" fill="var(--panel)"/><clipPath id="mc-chain-m"><rect width="56" height="34" rx="4"/></clipPath><path d="M2,17C4,10 10,10 12,17C10,24 4,24 2,17M12,17C14,10 20,10 22,17C20,24 14,24 12,17M22,17C24,10 30,10 32,17C30,24 24,24 22,17M32,17C34,10 40,10 42,17C40,24 34,24 32,17M42,17C44,10 50,10 52,17C50,24 44,24 42,17M52,17C54,10 60,10 62,17C60,24 54,24 52,17" clip-path="url(#mc-chain-m)" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></td><td class="nm">チェーン</td><td>輪がつながった鎖の線です（チェーンステッチ）。行きで輪の左半分、帰りで右半分を縫います。「輪の長さ」「輪の幅」で大きさを変えます。</td></tr>
+      <tr class="grp"><td colspan="3">文字・帯</td></tr>
+      <tr><td class="sv"></td><td class="nm">文字</td><td>サテン（初め）・タタミ・走り縫い。サテンは字の線が細めの文字、タタミは線が太い大きな文字、走り縫いは字のふちだけを縫うときに使います。</td></tr>
+      <tr><td class="sv"></td><td class="nm">帯</td><td>タタミ（初め）・サテン。縫い方向線に沿って縫います。</td></tr>
+    </table></div>
+
+    <h3 id="settings">主な設定</h3>
+    <div class="tw"><table>
+      <tr><td class="k">行の間隔（間隔）</td><td>糸の列と列のすき間です。小さいほど詰まります。面と帯は 0.2mm が標準で、0.15mm より詰めると「密度が高すぎます」と出ます。柱と文字では「間隔」という名前で、同じ側の針と針の間を表します（標準 0.4mm。柱は 0.15mm、文字は 0.25mm より詰めると注意が出ます）。どの縫い方でも、欄の下に「5本/mm（糸間 0.2mm）」のように密度が出るので、縫い方が違っても同じ物差しで比べられます。「本/mm」は、糸と直角に 1mm 進む間に並ぶ糸の本数です（刺しゅうPRO と同じ表し方）。</td></tr>
+      <tr><td class="k">針目の長さ</td><td>1針の長さです。タタミは初め 4mm、走り縫いは 2.5mm です。</td></tr>
+      <tr><td class="k">糸の向き</td><td>向き線が1本のときは「角度」で決めます。ピンクの向き線の点をドラッグしても変わります。文字のサテンは、ふだん線ごとに直角に糸を渡します。角度を変えると全部の線がその向きにそろうので、もどすときは「線ごとに直角にもどす」を押します。</td></tr>
+      <tr><td class="k">向き線</td><td>「＋ 向き線を足す」で2本以上にすると、線と線の間でなめらかに向きが変わります。向き線の道具（<kbd>D</kbd>）でドラッグしても引けます。向き線をクリックで選んで <kbd>G</kbd>・<kbd>R</kbd>・<kbd>S</kbd> で動かし、Delete で消します（最後の1本は残ります）。</td></tr>
+      <tr><td class="k">縫い方ごとの欄</td><td>縫い方によって欄が変わります。例：蛇行の「線の間隔」「別の形にする」、クロスの「マスの大きさ」、模様の「模様の元」「模様の大きさ」「模様の間」、織り柄の「柄」「柄の大きさ」、3重縫いの「重ねる回数」。</td></tr>
+    </table></div>
+
+    <h3 id="thread">糸の色を選ぶ</h3>
+    <ul>
+      <li>右パネルの「糸の色」のボタン（例：209　マンダリン ▾）を押すと、ブラザー刺繍糸 61色の一覧が開きます。</li>
+      <li>上の欄に番号か名前を入れて探します（例：209、アオ）。Enter で一覧の先頭の糸を選びます。色にマウスを乗せると、ミシンの色番号も出ます。</li>
+      <li>「スポイト」を押して下絵をクリックすると、その色に一番近い糸を選びます。キーの <kbd>I</kbd> でもスポイトになります。</li>
+      <li>選んだブロックの糸を変えると、これから作る形の糸もその色になります。これから作る形の糸は、オプションバーの「糸」や道具の列の下の色の四角でも変えられます。</li>
+    </ul>
+
+    <h3 id="num">数値の変え方</h3>
+    <ul>
+      <li>「−」「＋」で1目盛りずつ変わります。押し続けると続けて変わり、<kbd>⇧</kbd> を押しながらだと10目盛りずつです。</li>
+      <li>欄をクリックして数字を入れ、Enter で決めます。範囲の外の数は範囲の中に直します。</li>
+      <li>欄の中で ↑↓ を押しても変わります（<kbd>⇧</kbd> で10目盛り）。</li>
+      <li>欄の名前（「行の間隔」などの文字）を左右にドラッグしても変わります（<kbd>⇧</kbd> で細かく）。右のスライダーは大まかに動かすときに使います。</li>
+      <li>2つ以上選んで「混在」と出ている欄に値を入れると、選んでいる全部に入ります。</li>
+    </ul>
+
+    <h3 id="gradient">密度のグラデーション</h3>
+    <p>行の間隔を場所によって変えて、濃い所と薄い所を作ります。タタミ・サテン・同心円で使えます。</p>
+    <ul>
+      <li>「変え方」で「円形」か「直線」を選びます（同心円は円形だけ）。</li>
+      <li>円形は「中心の間隔」と「外側の間隔」を決めます。中心はキャンバスの緑の点をドラッグして動かします。「中心を形の真ん中に」でもどせます。</li>
+      <li>直線は「始まりの間隔」「終わりの間隔」「向き」を決めます。向きは 0 で右へ、90 で下へ進むほど変わります。</li>
+      <li>「変わりきる距離」が 0 なら、形のいちばん遠い所まで少しずつ変わります。「変わり方」を「なめらか」にすると、端の変わり方がゆるやかになります。</li>
+      <li>タタミ・サテンに円形をかけると、段がゆるく曲がります。中心から外へ円く縫いたいときは、縫い方を「同心円」にするときれいです。</li>
+    </ul>
+    <img src="docs/manual/m27_gradient.jpg" alt="密度のグラデーション" width="1440" height="860" loading="lazy">
+    <p class="cap">「体」に円形のグラデーション（中心 0.4mm、外側 1.4mm）をかけたところ。緑の点が中心、点線の円が変わりきる範囲です。粗さは「縫い目」の表示で確かめます。</p>
+
+    <h3 id="fillsatin">面のサテンの注意</h3>
+    <p>サテンは1針で糸を渡す縫い方です。1針で渡せるのは 7mm まで（くわしい設定の「長い針を分ける」）です。それより長い所は分けて縫うので、タタミに近い見た目になります。</p>
+    <ul>
+      <li>面のサテンの「糸の向き」は、ふだん「向き線どおり」です。「形に沿う」を選ぶと、形を1本の柱のように見て、左右のふちをつなぐ向きで糸を渡します（ふちと直角に近い向き）。曲がる所でも糸の間が開かず、内側に糸が積み重なりません。「向き線どおり」でも、向き線を2本以上引いた面は同じ縫い方になり、線と線の間はなめらかに向きが変わります。</li>
+      <li>穴のある形（リングなど）や、枝分かれのある形（Y 字など）は、今までどおり段で埋めます。そのときは右パネルの「糸の向き」の下に理由が出ます。</li>
+      <li>「形に沿う」の面に向き線（<kbd>D</kbd>）を自分で引くと、その線が「横木」になり、その場所の糸の向きになります。何本か引くと、その間はなめらかにつながります。形を作ってから、向きだけをあとで決められます。右パネルの「自動の向きにもどす」で、自動の向きにもどせます。横木を強く傾けすぎると、糸がふちとほぼ平行に寝ないよう、少し手前の向きで止まります。</li>
+      <li>「向き線どおり」にすると、向き線で決めた向きに縫います（前の版で作った面はこちら）。切り替えたとき、糸の向きは形の短い方向になります。</li>
+      <li>向きを変えたあとにもどすときは、「糸の向きを形の短い方向に」を押します。</li>
+      <li>広い面には、サテンではなくタタミを使います。</li>
+      <li>穴や角のある面は、いくつかの区切りに分けて縫います。どの区切りも同じ向きに段を進めるので、区切りの境が筋になりません。区切りから区切りへ移る糸は、まだ縫っていない所を通して、あとの段の下に隠します。縫い終わった所の上を通るしかないときは、糸を切って移ります。</li>
+      <li>面のサテンは、柱のサテンと同じく左右へ斜めに渡すジグザグで縫います。「間隔」は糸と糸の間の長さです（柱の「間隔」は同じ側の針と針の間なので、同じ数字なら面のサテンが半分の密度になります）。</li>
+    </ul>
+
+    <h3 id="column">柱の幅と間隔・端を細く</h3>
+    <ul>
+      <li>「幅」は 0.8〜12mm です。7mm を超えると自動で分割サテンになります。10mm を超えるサテンは浮きやすいので、面（タタミ）にするのがおすすめです。1mm 未満は細すぎて埋もれることがあります。</li>
+      <li>「間隔を幅に合わせる」がオンだと、細い柱は粗く、太い柱は密に自動で決めます。新しく作る柱は初めからオンです。切ると「間隔」を自分で決められます（0.1mm まで）。</li>
+      <li>幅 1.5mm 未満の細い柱は、間隔を 0.2〜0.3mm に詰めるとすき間が埋まります。</li>
+      <li>「始まりを細く」「終わりを細く」に長さを入れると、線の端からその長さのあいだ少しずつ細くなります。筆で描いたような線になります。閉じた線には付きません。</li>
+      <li>「細い線（走り縫い）にもどす」で、細い線にもどせます。反対に、線のブロックの「太さ」に 0.8mm 以上を入れると、その太さのサテンの線になります。</li>
+    </ul>
+
+    <h3 id="adv">くわしい設定</h3>
+    <p>右パネルの「くわしい設定」を開くと出ます。初期値から変えた項目があると、見出しに点が付きます。</p>
+    <div class="tw"><table>
+      <tr><td class="k">段のずらし方</td><td>タタミの針の落ちる位置を、行ごとにどれだけずらすか（1/4・1/3・ランダム）。</td></tr>
+      <tr><td class="k">引き補正</td><td>糸に引かれて縮む分だけ、形を外へ広げます（0〜1mm）。初めは 0mm です。生地のめやすを入れるときは、作品の設定の「全部のブロックに使う」を押します。</td></tr>
+      <tr><td class="k">下縫い</td><td>「種類」で選びます。面と文字は「おまかせ」「なし」「ふち」「タタミ」、柱は「おまかせ」「なし」「中心」「ふち」「ジグザグ」です。おまかせのときは「今は：…」に中身が出ます。「内側に寄せる」で下縫いをふちから離します。</td></tr>
+      <tr><td class="k">つなぎ</td><td>「入口」は縫い始めの場所です。「自動（近い点）」か「指定」を選びます。指定は入口の道具（<kbd>E</kbd>）で、緑の「入」をドラッグして決めます。「止め縫い（始め）」「止め縫い（終わり）」で、ほつれ止めの小さな縫いを入れるかを決めます。</td></tr>
+      <tr><td class="k">終わったら糸を</td><td>「自動」「切る」「切らない」。自動は、次のブロックまで 3mm 以内なら縫ってつなぎ、遠ければ糸を切って移動します。</td></tr>
+      <tr><td class="k">ミシンを止める</td><td>「この前でミシンを止める」（<a href="#stop">9章</a>）。</td></tr>
+      <tr><td class="k">針目の整理</td><td>「長い針を分ける」（初め 7mm）より長い針は分けます。「短い針を省く」（初め 0.3mm）より短い針は省きます。とても短い針は同じ穴の近くを何度も刺すので、糸切れや糸の盛り上がりの元になります。</td></tr>
+      <tr><td class="k">このブロックは下も全部縫う</td><td>上に重なる形に隠れる所も縫います（<a href="#order">9章</a>）。ぼかしや重ね縫いのときだけオンにします。</td></tr>
+    </table></div>
+    <p>線のブロックには、引き補正と下縫いの欄はありません。</p>
+    <p class="back"><a href="#toc">目次へ</a></p>
+  </section>
+
+  <!-- 7 -->
+  <section id="edge">
+    <h2><span class="no">7</span>ふち</h2>
+    <p>面・文字・帯のブロックは、中の面とまわりのふちを1つのブロックで縫えます。ふちのために別のブロックを作る必要はありません。</p>
+    <h3 id="edge-on">ふちも縫う</h3>
+    <ol class="step">
+      <li>縫い方の画面でブロックを選び、右パネルの「ふち（線）」の「ふちも縫う」をオンにします。初めは走り縫いです。</li>
+      <li>下の表の項目を決めます。</li>
+    </ol>
+    <div class="tw"><table>
+      <tr><td class="k">縫い方</td><td>サテン・走り縫い・3重縫い・Eステッチ。</td></tr>
+      <tr><td class="k">幅・とげの長さ</td><td>サテンは「幅」、Eステッチは「とげの長さ」（0.8〜8mm）。</td></tr>
+      <tr><td class="k">間隔</td><td>サテンのとき。ふだんは幅に合わせた自動の間隔です。動かすと、その値に固定します。</td></tr>
+      <tr><td class="k">針目の長さ・とげの間隔</td><td>走り縫い・3重縫いは「針目の長さ」、Eステッチは「とげの間隔」（1〜7mm）。曲線の多い形は、針目を短くするとふちがなめらかになります。</td></tr>
+      <tr><td class="k">糸の色</td><td>初めは面と同じ色です。変えたあとは「面と同じ色にもどす」でもどせます。</td></tr>
+      <tr><td class="k">縫う順</td><td>「面のすぐあと」か「最後にまとめて」。</td></tr>
+      <tr><td class="k">ふちの形</td><td>「このブロックの形」はブロックの形のまわりを縫います。「見えている形」は、上のブロックに隠れた残りのまわりを縫うので、ほかのブロックとの境目にもふちが付きます。境目の重ねがマイナス（すき間）のときは、すき間の外側を縫います。</td></tr>
+      <tr><td class="k">近くのふち</td><td>「縫わない」（初め）は、上のブロックに隠れる所を縫いません（境目の重ねの幅も含む）。「近くも縫う」は、重なって隠れる所だけ縫いません。接している所や、すき間を空けた所のふちも縫います。「全部縫う」は隠れる所も縫います。縫う順を「最後にまとめて」にすると、ふちが上に出ます。</td></tr>
+      <tr><td class="k">面を縫う</td><td>切ると、中は縫わずにふちだけを縫います。左の一覧には「線だけ」と出ます。</td></tr>
+      <tr><td class="k">縫わない面</td><td>ふちだけの面でも、ふだんは下のブロックを隠します（見えない塗りで上から隠すのと同じ）。「作品の設定に合わせる」「下を隠す」「隠さない」から選びます。作品全体の初期値は、作品の設定の「縫わない面（ふちだけの面・閉じた線）でも下を隠す」です。閉じた線（輪の線）のブロックも同じで、線の中にある下のブロックを縫いません。線のブロックの「線の中」で変えられます（ワッペンの切り取り線など、作る機能で作った線は隠しません）。</td></tr>
+    </table></div>
+    <img src="docs/manual/m24_edge.jpg" alt="ふちの設定" width="1440" height="860" loading="lazy">
+    <p class="cap">「体」のふちをサテン（幅 2.5mm）にしたところ。右パネルの「ふち（線）」に、縫い方・幅・間隔・糸の色・縫う順・ふちの形・近くのふちが並びます。</p>
+    <h3 id="border">ふちをサテンで縫う</h3>
+    <p>右パネルのいちばん下の「ふちをサテンで縫う」を押すと、そのブロックのふちをサテン（幅 3.0mm）にします。「作る」メニューと、右クリックの「その他」にもあります。幅・色・縫う順は「ふち（線）」で変えます。</p>
+    <p class="back"><a href="#toc">目次へ</a></p>
+  </section>
+
+  <!-- 8 -->
+  <section id="sym">
+    <h2><span class="no">8</span>対称（ミラー）</h2>
+    <p>半分だけ作れば、反対側は自動で写して縫えます。左右対称（ミラー）・点対称・回転対称・万華鏡が使えます。</p>
+    <h3 id="sym-add">対称を付ける</h3>
+    <ol class="step">
+      <li>対称にしたいブロックを選びます。</li>
+      <li>右パネルの「対称」で「縦ミラー」「横ミラー」「点対称」「回転」「万華鏡」のどれかを押します。</li>
+      <li>軸（または中心）がマウスについてきます。置きたい所をクリックします。軸は、選んだもののふち・中心、枠の中心、ガイドに吸い付きます。Enter を押すと、選んだものの中心に置きます。</li>
+      <li>反対側に写しが薄い色で出ます。紫の点線が軸です。</li>
+    </ol>
+    <ul>
+      <li>「回転」は6つ、「万華鏡」は鏡3枚で始まります。数は対称の設定で変えます。</li>
+      <li>「ブロック」メニューの「対称：縦ミラー（軸を置く）」などや、ミラーの道具（<kbd>O</kbd>）でも付けられます。ミラーの道具では、クリックで縦の軸、ドラッグで好きな向きの軸、<kbd>⌥</kbd>＋クリックで点対称になります。オプションバーで種類・縦横・数を選べます。</li>
+      <li>同じ軸のミラーを押し直しても、対称は増えません（同じ対称を使います）。</li>
+      <li>これから作る形に最初から対称を付けるときは、作品の設定の「対称」の「これから作る形に」で選びます。描いている間も写しが見えます。</li>
+    </ul>
+    <h3 id="symset">対称の設定</h3>
+    <p>右パネルの「対称の設定…」か、その上の要約の行を押すと開きます。軸の紫の点のクリック、作品の設定の対称の一覧の「設定」、「ブロック」メニューの「対称の設定を開く…」でも開きます。</p>
+    <div class="tw"><table>
+      <tr><td class="k">名前</td><td>一覧や軸のラベルに出る名前です。空なら「ミラー（縦）」のような名前になります。</td></tr>
+      <tr><td class="k">種類・数</td><td>ミラー・回転・万華鏡。回転と万華鏡は「数」（2〜24）も決めます。回転の 2 は点対称です。</td></tr>
+      <tr><td class="k">角度・中心</td><td>軸の角度と、中心の X・Y（mm）。「中心を枠の中心へ」で枠の中心に置きます。キャンバスの紫の点をドラッグすると中心、小さい点で向き（15° ごと。<kbd>⌥</kbd> で自由）が変わります。</td></tr>
+      <tr><td class="k">軸に吸い付く</td><td>描くときや点を動かすとき、軸の近くで軸の上に乗ります。</td></tr>
+      <tr><td class="k">軸を越えない</td><td>ミラーのときだけ出ます。点を動かしても反対側へはみ出しません。Ctrl（Mac は control）を押している間は越えられます。</td></tr>
+      <tr><td class="k">軸の近くの点をつなぐ</td><td>「つなぐ距離」（初め 2mm）以内の点を軸の上にそろえ、写しとつなぎます。面は1つの形、線は1本、両端なら閉じた形になります。</td></tr>
+      <tr><td class="k">縫い方</td><td>「おまかせ」は、軸をまたぐ面・軸につながる面を1つの形として縫い、離れた面は縫い目ごと写します。「ミラー」は元の側だけを縫って縫い目ごと写します（縫う向きも反転）。「実体」は対称にしてできた形全体を1つの形として縫います。</td></tr>
+      <tr><td class="k">使っているもの</td><td>この対称を使っているブロックの一覧です。「選ぶ」「これから作る形にも使う」「全部を選ぶ」「確定（実体にする）」「対称を消す」があります。</td></tr>
+    </table></div>
+    <p>「閉じる」か Esc で、もとのブロックの選択にもどります。</p>
+    <img src="docs/manual/m23_mirror.jpg" alt="対称の設定" width="1440" height="860" loading="lazy">
+    <p class="cap">ハートの右半分に縦ミラーを付け、対称の設定を開いたところ。紫の点線が軸、薄い色の左半分が写しです。</p>
+    <h3 id="sym-apply">確定・外す</h3>
+    <ul>
+      <li>「確定」：写しを本物の形にします。写しの側の点も編集できるようになります。文字の対称は確定できません。</li>
+      <li>「外す」：選んだブロックの対称を外します。</li>
+      <li>「対称を消す」（対称の設定）：対称そのものを消します。使っていたブロックからも外れます。</li>
+    </ul>
+    <p class="back"><a href="#toc">目次へ</a></p>
+  </section>
+
+  <!-- 9 -->
+  <section id="order">
+    <h2><span class="no">9</span>重なりと縫う順</h2>
+    <h3 id="two-orders">2つの順番</h3>
+    <ul>
+      <li><b>重なり（レイヤー）</b>：どの形が上に見えるか。「デザイン」「縫い方」の画面の一覧の並びです。上にあるほど手前です。</li>
+      <li><b>縫う順</b>：ミシンが縫う順番。「縫い順」の画面の一覧の並びです。上から順に縫います。</li>
+    </ul>
+    <p>作品の設定の「見えている形のとおりに縫う」（初めからオン）がオンのとき、下の面は上の形に隠れる所を縫いません（下縫いも）。隠す側になるのは、面・文字・帯と、幅 2mm 以上のサテンです。走り縫いの線や、まばらな塗り（模様・蛇行・クロス・あみ目）の下は縫います。針数が減り、生地が硬くなりにくくなります。</p>
+    <p>隠れる所は縫わないので、縫う順は重なりに関係なく、糸替えと移動が少なくなるように並べられます。上に重なる所も縫いたいブロックは、くわしい設定の「このブロックは下も全部縫う」をオンにします。</p>
+
+    <h3 id="margin">境目の重ね</h3>
+    <p>作品の設定の「境目の重ね」で、境目をどれだけ重ねて縫うかを決めます（-3〜2mm、初め 0.5mm）。</p>
+    <ul>
+      <li>プラス：境目をその幅だけ下の形も縫います。糸に引かれて境目にすき間ができるのを防ぎます。0.3〜1mm がめやすです。</li>
+      <li>マイナス：上の形のまわりに、同じ幅のすき間を空けて下の形を縫います。</li>
+    </ul>
+    <p class="warn">境目の重ねがプラスのとき、下の重なりの形を上の形よりあとに縫うと、重ねた幅だけ下の糸が上の形のふちに乗ります。書き出す前のチェックで知らせます。</p>
+
+    <h3 id="layer">重なりを入れ替える</h3>
+    <ul>
+      <li>「デザイン」か「縫い方」の画面で、左の一覧の行をドラッグします。</li>
+      <li>右パネルの「重なり」で「一番手前へ」「1つ手前へ」「1つ奥へ」「一番奥へ」を押します。</li>
+      <li>キーは <kbd>⌘]</kbd>（1つ手前）、<kbd>⌘[</kbd>（1つ奥）、<kbd>⇧⌘]</kbd>（一番手前）、<kbd>⇧⌘[</kbd>（一番奥）です。「ブロック」メニューと右クリックにもあります。</li>
+    </ul>
+
+    <h3 id="sewing-order">縫う順を決める</h3>
+    <p>「縫い順」の画面で決めます。左の上に「自動で並べる」の表があります。</p>
+    <div class="tw"><table>
+      <tr><th>並べ方</th><th>どう並べるか</th></tr>
+      <tr><td class="k">色優先</td><td>重なり順を守ったまま、同じ色をまとめます。糸替えが少なくなります。</td></tr>
+      <tr><td class="k">奥から手前</td><td>今の重なり順のままです。</td></tr>
+      <tr><td class="k">移動を短く</td><td>次に一番近いものを縫います。</td></tr>
+      <tr><td class="k">中心から外へ</td><td>生地のずれを外へ逃がします。</td></tr>
+      <tr><td class="k">大きい順・上から下・左から右</td><td>名前のとおりに並べます。</td></tr>
+    </table></div>
+    <ul>
+      <li>表の行ごとに、その並べ方での糸替えの回数と移動の長さが出ます。行をクリックすると並べ替えます。直後にキャンバスに出る「自動で並べた」の欄で、並べ方を選び直せます。</li>
+      <li>「クリックした順に並べる（⇧O）」：縫いたい順にブロックをクリックし、Enter で決めます。Backspace で1つもどし、Esc でやめます。</li>
+      <li>「レイヤーの順で縫う」：縫う順を重なりの順（下から）にもどします。</li>
+      <li>手で並べるときは、左の一覧の行をドラッグするか、右パネルの「縫う順」の「最初へ」「1つ前へ」「1つ後へ」「最後へ」を押します。この画面では <kbd>⌘[</kbd> <kbd>⌘]</kbd> も縫う順を動かします。</li>
+      <li><b>先頭・最後に固定</b>：右クリックの「先頭に固定する」「最後に固定する」で、自動で並べても動かないようにします。「固定をやめる」で外します。2つ以上選んだときは、右パネルの「先頭に固定」「最後に固定」も使えます。</li>
+    </ul>
+    <p>キャンバスには縫う順の番号が出ます。赤の点線は糸を切って移動する所（ジャンプ）、黄の点線は糸替えをはさむ移動、緑の点は縫い始めです。左の一覧では糸の色ごとに見出しが付き、同じ色をもう一度かけるときは「同じ色が2回目」と出ます。</p>
+    <img src="docs/manual/m13_order.jpg" alt="縫い順の画面" width="1440" height="860" loading="lazy">
+    <p class="cap">縫い順の画面。左に「自動で並べる」の表と縫う順の一覧、下に再生のバーがあります。再生を途中で止めたところです。</p>
+
+    <h3 id="sim">縫いの再生（シミュレーター）</h3>
+    <p>縫い順の画面の下のバーで、ミシンと同じ順に縫う様子を見られます。</p>
+    <ul>
+      <li>「▶ 再生」で始めます（Space でも同じ）。再生中はボタンが「停止」に変わります。速さは ×1〜×64 から選びます。</li>
+      <li>「▶ 再生」の両どなりの ◀ ▶ で1針ずつ動かします（<kbd>⇧</kbd> で10針、<kbd>⌥</kbd> で100針）。◀ ▶ のさらに外側のボタンで、前・次の色（止める所）の始めへ飛びます。</li>
+      <li>スライダーで好きな所へ動かせます。針の番号を入れて Enter でも、その針へ飛びます。</li>
+      <li>「選んだものだけ」をオンにすると、選んでいるブロックだけを縫って見せます。「糸替えで止める」がオンだと、糸替えの所で止まります。</li>
+    </ul>
+
+    <h3 id="stop">ミシンを止める</h3>
+    <p>くわしい設定の「この前でミシンを止める」をオンにすると、同じ色が続いていても、そのブロックの前で色替えとして止まります。布を置く、別の糸に替える、などのときに使います。</p>
+    <ul>
+      <li>「止める理由」に書いたことは、縫い順の一覧（「ここでミシンを止める」の行）、糸の順番、印刷、シミュレーターに出ます。</li>
+      <li>アップリケを作ると、手順の前で止まるように自動で設定します。</li>
+    </ul>
+    <p class="warn">止める所は、同じ色への色替えとして PES に書いています。機種によって動きが違うことがあるので、はじめは試し縫いで確かめてください。</p>
+    <p class="back"><a href="#toc">目次へ</a></p>
+  </section>
+
+  <!-- 10 -->
+  <section id="table">
+    <h2><span class="no">10</span>ブロックの一覧（表）</h2>
+    <p>全部のブロックの設定を表で見比べ、その場で変えられます。画面の下に開きます。</p>
+    <h3 id="table-open">開き方</h3>
+    <ul>
+      <li><kbd>⌘B</kbd>、「表示」メニューの「ブロックの一覧（表）」、ステータスバーの左端の「一覧」のどれかで開きます。</li>
+      <li>「閉じる」か <kbd>⌘B</kbd> で閉じます。表の上の縁をドラッグすると高さが変わります。</li>
+    </ul>
+    <img src="docs/manual/m15_table.jpg" alt="ブロックの一覧（表）" width="1440" height="860" loading="lazy">
+    <p class="cap">ブロックの一覧（表）。「体」と「羽」の2行を選んでいます。色の付いた値は、初期値から変えた値です。</p>
+    <h3 id="table-cols">列の意味</h3>
+    <div class="tw"><table>
+      <tr><td class="k">表示・鍵</td><td>縫う・縫わない（●○）と、ロック（■□）。</td></tr>
+      <tr><td class="k">#</td><td>一覧の並び番号です。デザイン・縫い方の画面では重なり（上ほど手前）、縫い順の画面では縫う順に並びます。</td></tr>
+      <tr><td class="k">色・名前・種類</td><td>糸の色（押すと糸を選べます）、ブロックの名前、種類（面・柱・線・文字・帯など）。</td></tr>
+      <tr><td class="k">縫い方・間隔・針目・幅</td><td>縫い方、行の間隔、針目の長さ、柱の幅。</td></tr>
+      <tr><td class="k">引き補正・下縫い</td><td>くわしい設定と同じ値です。</td></tr>
+      <tr><td class="k">ふち・対称・止める</td><td>ふちの縫い方（なし・走り縫いなど）、使っている対称、この前でミシンを止めるか。</td></tr>
+      <tr><td class="k">縫う順・針数</td><td>縫う順の番号と、そのブロックの針数。</td></tr>
+    </table></div>
+    <p>空いているマスは、そのブロックに関係のない設定です（線の引き補正など）。柱で「間隔を幅に合わせる」がオンのときは、間隔の列に「自動」と出ます。</p>
+    <h3 id="table-edit">値を変える・まとめて変える</h3>
+    <ul>
+      <li>数値は左右にドラッグすると増減します（<kbd>⇧</kbd> で細かく）。動かさずにクリックすると入力になり、↑↓ で1目盛り、Enter で決め、Esc でやめます。</li>
+      <li>選ぶ欄とチェックはそのまま変えられます。</li>
+      <li><b>色が付いた値</b>は、初期値から変えた値です。</li>
+      <li><b>まとめて変える</b>：行をクリックで選び、<kbd>⇧</kbd> か <kbd>⌘</kbd> を押しながらクリックで足します。選んでいる行の値を変えると、選んでいる全部に同じ値が入ります（その列が使えるブロックだけ）。</li>
+    </ul>
+    <h3 id="table-sort">並べ替え・列の移動・幅</h3>
+    <ul>
+      <li>見出しをクリックすると並べ替えます。押すたびに、昇順（▲）、降順（▼）、もとの並びの順に変わります。「#」を押すと、もとの並びにもどります。</li>
+      <li>見出しをドラッグすると列の場所、見出しの右端をドラッグすると列の幅が変わります。この設定はブラウザに覚えておきます。「列をもどす」で初めの並びにもどります。</li>
+    </ul>
+    <h3 id="table-name">名前の変更と絞り込み</h3>
+    <ul>
+      <li>選んでいる行の名前をもう一度クリックすると、名前を入力できます。Enter で決めます。</li>
+      <li>右パネルのいちばん上の欄でも名前を変えられます。</li>
+      <li>表の上の「すべて」「面」「柱」「線」「文字」で、出す行を絞り込みます（「面」には帯も入ります）。</li>
+    </ul>
+    <p class="back"><a href="#toc">目次へ</a></p>
+  </section>
+
+  <!-- 11 -->
+  <section id="view">
+    <h2><span class="no">11</span>仕上がりの確認</h2>
+    <h3 id="real">仕上がり表示</h3>
+    <p>表示の切り替えで「仕上がり」を押すと、縫い上がりに近い見た目になります。糸1本ずつを、陰影・より・つや・影まで描きます。生地は織り目つきで、色は作品の設定の「生地の色」です。縫いの再生も同じ見た目で見られます。</p>
+    <ul>
+      <li>「糸の太さ」（0.15〜0.5mm、初め 0.35mm）で、描く糸の太さを変えます。小さい図案は細くすると見やすくなります。この値はブラウザに覚えておきます。</li>
+      <li>「下地」をオンにすると、糸のすき間に塗りを敷きます。ふだんはオフです。オフのほうが本当の質感に近くなります。</li>
+      <li>まばらな縫い方や密度のグラデーションの粗さは、仕上がりでは見えにくいことがあります。「縫い目」の表示で確かめます。</li>
+    </ul>
+    <img src="docs/manual/m16_real.jpg" alt="仕上がり表示" width="1440" height="860" loading="lazy">
+    <p class="cap">見本の仕上がり表示。表示の切り替えに「糸の太さ」と「下地」が出ています。</p>
+    <h3 id="density">密度マップ</h3>
+    <p>表示の切り替えの「密度」か、「表示」メニューの「密度マップ」でオンにします。糸の重なりを色で示します。</p>
+    <ul>
+      <li>黄は糸がほぼ2層、橙は3層、赤は4層以上の所です。</li>
+      <li>赤が広いと縫い上がりが硬くなり、針折れや縫い縮みの原因になります。4層以上が 20mm² を超えると、書き出す前のチェックで知らせます。</li>
+      <li>減らすには、行の間隔を広げる、下縫いを「なし」にする、作品の設定の「境目の重ね」を小さくする、などの方法があります。</li>
+    </ul>
+    <img src="docs/manual/m17_density.jpg" alt="密度マップ" width="1440" height="860" loading="lazy">
+    <p class="cap">密度マップ。枝と体が重なる所が赤くなっています。オンにすると、下に色の見方が出ます。</p>
+    <h3 id="points">針の点と下縫い</h3>
+    <ul>
+      <li>「針の点」をオンにすると、縫い目の表示で針が落ちる点が出ます。点が詰まりすぎている所を見つけるときに使います。</li>
+      <li>「下縫い」を切ると、縫い目の表示から下縫いの糸を隠します。本縫いだけを見たいときに使います。</li>
+    </ul>
+    <p class="back"><a href="#toc">目次へ</a></p>
+  </section>
+
+  <!-- 12 -->
+  <section id="export">
+    <h2><span class="no">12</span>書き出し</h2>
+    <p>上の「書き出し」を押すと、右パネルが書き出しの設定になります。上から、チェック、大きさ・針数・縫う時間、PES の書き出し、糸の順番、ほかの書き出しの順に並びます。</p>
+    <img src="docs/manual/m14_export.jpg" alt="書き出しの画面" width="1440" height="860" loading="lazy">
+    <p class="cap">書き出しの画面。キャンバスは仕上がりの表示になります。</p>
+    <h3 id="check">書き出す前のチェック</h3>
+    <ul>
+      <li>注意（!）のある項目が先に並びます。問題のない項目は「問題のない項目 N件」にたたまれています。</li>
+      <li>「!」の行をクリックすると、その場所へ移ります（ブロックを選んで拡大する、密度の表示にする、縫い順の画面を開く、など）。</li>
+      <li>注意があっても書き出せます。直し方は各行の下に出ます。</li>
+      <li>タタミの面のうち、サテンにできる細い面があると「サテンにするとつやよく縫える細い面が N 個あります」と出ます。「サテンにする」でまとめて形に沿うサテンにでき、1回の取り消しでまとめてもどせます。</li>
+    </ul>
+    <p>主なチェックは次のとおりです。枠からはみ出している針、縫い目のないブロック、密度が高すぎるブロック、サテンの幅が広すぎる・細すぎる柱、小さい文字、小さい面、同じ色を2回以上かけ直す順番、下の重なりをあとに縫う所、糸が4層以上重なる所、タオル・フリースで下敷きがない、針数が多すぎる、デザイン名、12mm を超える長い針。</p>
+    <h3 id="pes">PES の書き出し</h3>
+    <ol class="step">
+      <li>「デザイン名」を入れます。半角英数字8文字までにすると、ミシンの画面にそのまま出ます。</li>
+      <li>「PESを書き出す（名前.pes）」を押します（<kbd>⌘E</kbd> でも同じ）。ファイルがダウンロードされます。</li>
+    </ol>
+    <p>形式はブラザーの家庭用ミシンで広く読める版の PES です。デザインは枠の中心に置かれます。</p>
+    <h3 id="threads">糸の順番と印刷</h3>
+    <ul>
+      <li>「糸の順番」に、縫う順に色ごとの行が並びます。糸の番号と名前、その色で縫うブロック、針数が出ます。</li>
+      <li>ミシンを止める所には、止める印と止める理由が出ます。</li>
+      <li>「印刷する」（「ファイル」メニューの「糸の順番を印刷…」）で紙に出せます。ミシンの横に置いておくと便利です。</li>
+    </ul>
+    <h3 id="save">作業データの保存</h3>
+    <ul>
+      <li>「作業データを保存」（<kbd>⌘S</kbd>、「ファイル」メニューの「作業データを保存（ダウンロード）」）で、下絵も含めた1つのファイル（.stitch）をダウンロードします。</li>
+      <li>開くときは「作業データを開く…」（<kbd>⌘O</kbd>）か、はじめの画面の「作業データを開く」を使います。ファイルを画面にドロップしても開けます。</li>
+      <li>自動保存は、使っているブラウザの中だけにあります。別のパソコンや別のブラウザで続けるときは、作業データを使います。</li>
+    </ul>
+    <h3 id="print">原寸で印刷</h3>
+    <p>「原寸で印刷」を押すと、実寸の縫い目・中心の十字・四方の位置合わせのしるし・10mm の方眼・50mm の確認用の線・糸の順番を印刷できます。布に当てて位置を決めるときに使います。</p>
+    <ul>
+      <li>印刷の設定で「実際のサイズ（100%）」を選びます。</li>
+      <li>印刷した 50mm の線を定規で測ると、原寸になっているか確かめられます。</li>
+    </ul>
+    <h3 id="png">仕上がりの画像（PNG）</h3>
+    <p>「仕上がりの画像（PNG）」を押すと、仕上がり表示と同じ見た目の画像を保存します。1mm を 30 画素で描きます。お客さんへの確認や、SNS に載せるときに使えます。</p>
+    <p class="warn">PES には形や縫い方の設定が残りません。あとで直すつもりなら、作業データも保存してください。</p>
+    <p class="back"><a href="#toc">目次へ</a></p>
+  </section>
+
+  <!-- 13 -->
+  <section id="craft">
+    <h2><span class="no">13</span>作る機能（アップリケ・ワッペンなど）</h2>
+    <h3 id="applique">アップリケ</h3>
+    <p>布を貼りつけて縫うアップリケの手順を、順番どおりに自動で作ります。</p>
+    <ol class="step">
+      <li>面か文字のブロックを選びます。</li>
+      <li>右パネルのいちばん下の「アップリケにする…」を押します（「作る」メニューにもあります）。</li>
+      <li>設定を決めて、「アップリケを作る」を押します。</li>
+    </ol>
+    <div class="tw"><table>
+      <tr><td class="k">作り方</td><td>「元の形をアップリケに」は元の形をそのまま布の形にします。「元の形のまわりに」は、元の形から「元の形からの距離」だけ広げた形にします。</td></tr>
+      <tr><td class="k">穴のふちにも作る</td><td>ドーナツのように穴のある形で、穴のまわりにも位置・仮止め・ふちを作ります。</td></tr>
+      <tr><td class="k">1. 布の切り取り線</td><td>アップリケの布に切る線を縫います。最初に縫うよう固定します。</td></tr>
+      <tr><td class="k">3. 仮止め</td><td>なし・走り縫い・ジグザグ。</td></tr>
+      <tr><td class="k">4. ふちの縫い方</td><td>サテン・Eステッチ・3重縫い。サテンのときは「サテンの幅」と「糸密度」（本/mm）も決めます。刺しゅうPRO の初期値は幅 3.0mm・4.5本/mm です。</td></tr>
+    </table></div>
+    <ul>
+      <li>できるのは「1 布の切り取り線」「2 置く位置」「3 仮止め」「4 ふち（押さえ縫い）」の手順ごとのブロックです。ミシンはそれぞれの手順の前で止まります（一覧の名前の前に止める印が付きます）。</li>
+      <li>「元の形をアップリケに」のときは、元の形は縫わない設定になります。</li>
+      <li>「型紙を SVG で保存」で、布の切り取り線を原寸の図にできます。布を先に切っておくときに使います。「標準にもどす」で設定を初めにもどします。</li>
+      <li>ミシンでの流れ（布を張る・置く・切る）は、<a href="tutorials.html#t4">チュートリアル4「Tシャツにアップリケ」</a>にあります。</li>
+    </ul>
+    <img src="docs/manual/m25_applique.jpg" alt="アップリケの設定" width="1440" height="860" loading="lazy">
+    <p class="cap">アップリケの設定。上に並ぶ1〜4が、ミシンで縫う手順です。</p>
+
+    <h3 id="patch">ワッペン</h3>
+    <p>「ワッペンにする…」（「作る」メニュー・右パネル）で、まわりを囲むサテンのふちと、その外側の切り取り線を作ります。選んでいるものを囲み、何も選んでいなければ全部を囲みます。</p>
+    <div class="tw"><table>
+      <tr><td class="k">元の模様からの距離</td><td>図案からふちまでの距離（mm）。</td></tr>
+      <tr><td class="k">サテンのふち</td><td>オンなら「サテンの幅」「糸密度」も決めます。</td></tr>
+      <tr><td class="k">切り取り線</td><td>サテンの外側に走り縫いで線を引きます。線に沿って切れば、ふちを切らずに切り抜けます。「サテンからの距離」も決めます。</td></tr>
+      <tr><td class="k">台を塗る</td><td>ふちの内側をタタミで塗ります（布ではなく糸で台を作るとき）。最初に縫うよう固定します。</td></tr>
+      <tr><td class="k">ふちの色</td><td>ふちの糸の色です。</td></tr>
+    </table></div>
+    <p>「ワッペンを作る」を押すと、ふちは最後に縫うよう固定されます。刺繍枠からはみ出したときは知らせます。</p>
+
+    <h3 id="knockdown">タオル用の下敷き</h3>
+    <p>タオルやフリースの毛足を寝かせて、上の縫いが沈まないようにします。図案の外形を少し広げた範囲を、粗いタタミで最初に縫います。</p>
+    <ul>
+      <li>「作る」メニューの「タオル用の下敷き…」を選びます。</li>
+      <li>「外形から広げる」（mm）、「行の間隔」（1.2〜2mm くらいがめやす）、「重ねる数」（1層・2層（90°で交差））、「糸の色」を決めます。糸の色は、生地の色に近い糸が初めから選ばれています。</li>
+      <li>「下敷きを作る」を押すと、一覧に「下敷き」ができ、最初に縫うよう固定されます。</li>
+      <li>生地が「タオル」か「フリース」で下敷きがないと、書き出す前のチェックで知らせます。</li>
+    </ul>
+
+    <h3 id="basting">しつけ</h3>
+    <p>粗い走り縫いで、布や芯・水溶性シートを最初に固定します（浮かせ張りのときなど）。縫い終わったら抜きます。</p>
+    <ul>
+      <li>「作る」メニューの「しつけ…」を選びます。</li>
+      <li>「場所」（図案のまわり・枠の内側いっぱい）、「形」（四角・外形に沿う）、「離す距離」、「針目の長さ」を決めて、「しつけを作る」を押します。</li>
+      <li>止め縫いなしで、最初に縫うよう固定されます。あとで抜きやすくするためです。</li>
+    </ul>
+
+    <h3 id="arrange">整列・グループ・ロック</h3>
+    <ul>
+      <li><b>整列</b>：オプションバーか右パネルの「配置」のボタンでそろえます。左・左右中央・右・上・上下中央・下・横に等間隔・縦に等間隔・枠の中央へ、の順に並んでいます（マウスを乗せると名前が出ます）。1つだけ選んでいるときは刺繍枠に合わせます。等間隔は3つ以上選んだときに使えます。</li>
+      <li><b>グループ</b>：<kbd>⌘G</kbd> でグループにし、<kbd>⇧⌘G</kbd> で解除します。クリックでまとめて選べます。1つだけ選ぶときは <kbd>⌥</kbd>＋クリックか、左の一覧で選びます。整列ではかたまりとして動きます。</li>
+      <li><b>ロック</b>：<kbd>⌘L</kbd> でロックし、<kbd>⌥⌘L</kbd> ですべて外します。ロックしたものはキャンバスで選べず、動かず、消えません。左の一覧の鍵でも切り替えられます。</li>
+    </ul>
+
+    <h3 id="paste">設定を写す</h3>
+    <ul>
+      <li><b>設定だけ貼り付け</b>（<kbd>⌥⌘V</kbd>、「編集」メニュー）：<kbd>⌘C</kbd> でコピーしたブロックの縫い方の設定と糸の色を、選んでいるブロックへ写します。色はそのままにしたいときは、コマンド検索の「設定だけ貼り付け（色はそのまま）」を使います。</li>
+      <li><b>設定をほかのブロックへ</b>（右パネルのボタン）：選んでいるブロックの縫い方の設定を、同じ種類のほかのブロック全部に写します。糸の色は写しません。</li>
+    </ul>
+
+    <h3 id="library">ライブラリ（パーツ・模様の元）</h3>
+    <p>左の一覧の上の「ライブラリ」のタブを押すと開きます（「ファイル」メニューの「ライブラリを開く」でも同じ）。ライブラリはこのブラウザに保存され、ほかの作品でも使えます。</p>
+    <ul>
+      <li><b>パーツ</b>：ブロックを選んで「パーツ」の「＋ 登録」を押すと保存できます。対称の設定や使っている模様もいっしょに保存します。カードをクリックすると画面の中央に、キャンバスへドラッグすると好きな所に置けます。右クリックで名前の変更と削除ができます。</li>
+      <li><b>模様の元</b>：縫い方「模様」で並べる形です。組み込みの8種（ひし形・うろこ・波・ジグザグ・星・ハート・葉・十字）があります。線や面を選んで「模様の元」の「＋ 登録」を押すと、自分の模様の元になります。カードをクリックすると、選んでいる面・線をその模様で縫います。線の模様は、左端から右端へつながる形にすると、線に沿ってきれいにつながります。</li>
+      <li>「書き出す」「読み込む」で、ライブラリを1つのファイル（.stitchlib）にして持ち運べます。作業データには使っている模様の元も入るので、ライブラリがないパソコンでも開けます。</li>
+    </ul>
+    <p class="back"><a href="#toc">目次へ</a></p>
+  </section>
+
+  <!-- 14 -->
+  <section id="doc">
+    <h2><span class="no">14</span>作品の設定</h2>
+    <p>何も選んでいないときの右パネルです。ブロックを選んでいるときは、Esc で選択を外すと出ます。「縫い」メニューの「生地の設定（作品の設定）」でも開きます。</p>
+    <img src="docs/manual/m26_doc.jpg" alt="作品の設定" width="1440" height="860" loading="lazy">
+    <p class="cap">作品の設定。上から、デザイン名・刺繍枠・生地の色・生地、下絵、重なり、対称、ガイド、使っている糸の順に並びます。</p>
+    <div class="tw"><table>
+      <tr><td class="k">デザイン名</td><td>PES の名前です。半角英数字8文字までにすると、ミシンの画面にそのまま出ます。</td></tr>
+      <tr><td class="k">刺繍枠</td><td>10×10cm・13×18cm・16×26cm・20×30cm・24×36cm。下に、形の大きさ（ふちのサテンの幅は含まない）と、枠に収まっているかが出ます。縫い目の大きさは、書き出しの画面の「大きさ」で確かめます。</td></tr>
+      <tr><td class="k">生地の色</td><td>下絵を消したときの背景と、仕上がり表示の生地の色です。表示だけで、縫い目には関係しません。よく使う色のボタン（生成り・白・黒・紺・グレー・赤・デニム・ベージュ）もあります。</td></tr>
+      <tr><td class="k">生地</td><td>綿・布帛、Tシャツ（伸びる生地）、ポロ（鹿の子）、タオル、フリース、デニム・厚手、フェルト・ワッペン。下に、その生地の行の間隔・引き補正のめやす・下縫いが出ます。これから作るブロックの行の間隔に使います。「全部のブロックに使う」を押すと、今あるブロックの行の間隔と引き補正を、この生地のめやすにそろえます。</td></tr>
+      <tr><td class="k">下絵</td><td>下絵の読み込みと大きさ合わせです（<a href="#underlay">5章</a>）。</td></tr>
+      <tr><td class="k">重なり</td><td>「見えている形のとおりに縫う」と「境目の重ね」です（<a href="#order">9章</a>）。</td></tr>
+      <tr><td class="k">面の縫い方</td><td>「細い面はサテンで作る」（初めはオフ）をオンにすると、これから作る面のうち、いちばん太い所の幅が「サテンにする幅の上限」（初め 9mm）以下のものは、初めから形に沿うサテンになります。太い面はタタミです。7mm を超えるサテンは、長い針を分けずに1針で渡します。今ある面は変えません。縫い方を自分で選び直せば、その縫い方になります。</td></tr>
+      <tr><td class="k">対称</td><td>「これから作る形に」で、これから作る形に最初から付ける対称を選びます。「＋ 枠の中心に縦ミラーを作って使う」などで新しく作れます。下に今ある対称の一覧と「設定」のボタンが出ます。</td></tr>
+      <tr><td class="k">ガイド</td><td>「縦」「横」で枠の中心にガイドを引きます。「吸い付き」がオンだと、点や形がガイドと対称の軸に吸い付きます。</td></tr>
+      <tr><td class="k">使っている糸</td><td>使っている色と糸替えの回数です。色をクリックすると、その色のブロックをまとめて選べます。</td></tr>
+    </table></div>
+    <h3 id="guides">ガイドと定規</h3>
+    <ul>
+      <li>上と左の定規からドラッグしてもガイドを引けます（上からは横、左からは縦）。<kbd>⌘R</kbd> で定規を出す・隠す。</li>
+      <li>ガイドをクリックで選ぶと、右パネルで「角度」「通る点」「ミラー」を変えられます。「複製」「消す」もあります。ガイドにミラーを付けると、ガイドの写しも出ます。</li>
+      <li><kbd>⌘;</kbd> でガイドを出す・隠す、<kbd>⌥⌘;</kbd> でロック、<kbd>⌘5</kbd> で選んだものの中心に縦と横のガイドを引きます。</li>
+      <li>Ctrl（Mac は control）を押している間は吸い付きません。</li>
+    </ul>
+    <p class="back"><a href="#toc">目次へ</a></p>
+  </section>
+
+  <!-- 15 -->
+  <section id="keys">
+    <h2><span class="no">15</span>ショートカット</h2>
+    <p>主なものだけをまとめました。全部の一覧は、アプリの「ヘルプ」メニューの「ショートカット一覧」（<kbd>?</kbd> キー）か、<a href="docs/keymap.md">docs/keymap.md</a> で見られます。</p>
+    <h3 id="keys-mouse">マウスとトラックパッド</h3>
+    <div class="tw"><table>
+      <tr><th>操作</th><th>Mac</th><th>Windows</th></tr>
+      <tr><td>画面を動かす</td><td>スクロール（2本指）</td><td>スクロール</td></tr>
+      <tr><td>横に動かす</td><td><kbd>⇧</kbd>＋スクロール</td><td><kbd>Shift</kbd>＋スクロール</td></tr>
+      <tr><td>拡大・縮小</td><td><kbd>⌥</kbd>＋スクロール、<kbd>⌘</kbd>＋スクロール、ピンチ</td><td><kbd>Alt</kbd>＋スクロール、<kbd>Ctrl</kbd>＋スクロール</td></tr>
+      <tr><td>つかんで動かす</td><td>Space＋ドラッグ</td><td>Space＋ドラッグ</td></tr>
+      <tr><td>点の編集へ</td><td>ダブルクリック</td><td>ダブルクリック</td></tr>
+      <tr><td>グループの中の1つを選ぶ</td><td><kbd>⌥</kbd>＋クリック</td><td><kbd>Alt</kbd>＋クリック</td></tr>
+    </table></div>
+    <h3 id="keys-common">よく使うキー</h3>
+    <div class="tw"><table>
+      <tr><th>動き</th><th>Mac</th><th>Windows</th></tr>
+      <tr><td>やめる・選択の道具にもどる</td><td><kbd>Esc</kbd></td><td><kbd>Esc</kbd></td></tr>
+      <tr><td>取り消し / やり直し</td><td><kbd>⌘Z</kbd> / <kbd>⇧⌘Z</kbd></td><td><kbd>Ctrl+Z</kbd> / <kbd>Ctrl+Shift+Z</kbd>（<kbd>Ctrl+Y</kbd>）</td></tr>
+      <tr><td>コピー / 貼り付け / 複製</td><td><kbd>⌘C</kbd> / <kbd>⌘V</kbd> / <kbd>⌘D</kbd></td><td><kbd>Ctrl+C</kbd> / <kbd>Ctrl+V</kbd> / <kbd>Ctrl+D</kbd></td></tr>
+      <tr><td>削除</td><td><kbd>⌫</kbd>・<kbd>X</kbd>・<kbd>⌘⌫</kbd></td><td><kbd>Delete</kbd>・<kbd>Backspace</kbd>・<kbd>X</kbd></td></tr>
+      <tr><td>すべて選択</td><td><kbd>⌘A</kbd></td><td><kbd>Ctrl+A</kbd></td></tr>
+      <tr><td>画面の切り替え</td><td><kbd>⌘1</kbd>〜<kbd>⌘4</kbd></td><td><kbd>Ctrl+1</kbd>〜<kbd>Ctrl+4</kbd></td></tr>
+      <tr><td>コマンド検索</td><td><kbd>⌘K</kbd></td><td><kbd>Ctrl+K</kbd></td></tr>
+      <tr><td>ブロックの一覧（表）</td><td><kbd>⌘B</kbd></td><td><kbd>Ctrl+B</kbd></td></tr>
+      <tr><td>作業データを保存 / 開く</td><td><kbd>⌘S</kbd> / <kbd>⌘O</kbd></td><td><kbd>Ctrl+S</kbd> / <kbd>Ctrl+O</kbd></td></tr>
+      <tr><td>PES を書き出す</td><td><kbd>⌘E</kbd></td><td><kbd>Ctrl+E</kbd></td></tr>
+      <tr><td>全体を表示 / 選んだものを表示</td><td><kbd>⌘0</kbd>・Home / <kbd>.</kbd></td><td><kbd>Ctrl+0</kbd>・Home / <kbd>.</kbd></td></tr>
+      <tr><td>拡大 / 縮小</td><td><kbd>⌘+</kbd> / <kbd>⌘-</kbd></td><td><kbd>Ctrl++</kbd> / <kbd>Ctrl+-</kbd></td></tr>
+      <tr><td>ショートカット一覧</td><td><kbd>?</kbd></td><td><kbd>?</kbd></td></tr>
+    </table></div>
+    <h3 id="keys-tools">道具のキー（Mac も Windows も同じ）</h3>
+    <div class="tw"><table>
+      <tr><td><kbd>V</kbd> 選択</td><td><kbd>A</kbd> ダイレクト選択</td><td><kbd>P</kbd> ペン</td></tr>
+      <tr><td><kbd>+</kbd> 点を追加</td><td><kbd>-</kbd> 点を削除</td><td><kbd>Shift+C</kbd> アンカーポイント</td></tr>
+      <tr><td><kbd>M</kbd> 長方形</td><td><kbd>L</kbd> 楕円</td><td><kbd>Shift+M</kbd> 多角形</td></tr>
+      <tr><td><kbd>Shift+L</kbd> 星</td><td><kbd>Q</kbd> 投げ縄</td><td><kbd>Y</kbd> 色で選ぶ</td></tr>
+      <tr><td><kbd>I</kbd> スポイト</td><td><kbd>T</kbd> 文字</td><td><kbd>C</kbd> 柱</td></tr>
+      <tr><td><kbd>K</kbd> マニュアルパンチ</td><td><kbd>O</kbd> ミラー</td><td><kbd>D</kbd> 向き線</td></tr>
+      <tr><td><kbd>E</kbd> 入口</td><td><kbd>Shift+O</kbd> クリックした順に並べる</td><td><kbd>Z</kbd> ズーム</td></tr>
+    </table></div>
+    <h3 id="keys-edit">形を直す・並べるキー</h3>
+    <div class="tw"><table>
+      <tr><th>動き</th><th>Mac</th><th>Windows</th></tr>
+      <tr><td>移動 / 回転 / 拡大縮小（その場で）</td><td><kbd>G</kbd> / <kbd>R</kbd> / <kbd>S</kbd></td><td><kbd>G</kbd> / <kbd>R</kbd> / <kbd>S</kbd></td></tr>
+      <tr><td>複製してそのまま移動</td><td><kbd>⇧D</kbd></td><td><kbd>Shift+D</kbd></td></tr>
+      <tr><td>点の編集へ / 選択と切り替え</td><td>Enter / Tab</td><td>Enter / Tab</td></tr>
+      <tr><td>パスをつなぐ・閉じる</td><td><kbd>⌘J</kbd></td><td><kbd>Ctrl+J</kbd></td></tr>
+      <tr><td>少し動かす</td><td>矢印（<kbd>⇧</kbd> で 1mm）</td><td>矢印（<kbd>Shift</kbd> で 1mm）</td></tr>
+      <tr><td>隠す / すべて表示</td><td><kbd>H</kbd> / <kbd>⌥H</kbd></td><td><kbd>H</kbd> / <kbd>Alt+H</kbd></td></tr>
+      <tr><td>重なりを1つ手前 / 1つ奥（縫い順の画面では縫う順を1つ後 / 1つ前）</td><td><kbd>⌘]</kbd> / <kbd>⌘[</kbd></td><td><kbd>Ctrl+]</kbd> / <kbd>Ctrl+[</kbd></td></tr>
+      <tr><td>重なりを一番手前 / 一番奥（縫い順の画面では最後 / 最初）</td><td><kbd>⇧⌘]</kbd> / <kbd>⇧⌘[</kbd></td><td><kbd>Ctrl+Shift+]</kbd> / <kbd>Ctrl+Shift+[</kbd></td></tr>
+      <tr><td>グループにする / 解除</td><td><kbd>⌘G</kbd> / <kbd>⇧⌘G</kbd></td><td><kbd>Ctrl+G</kbd> / <kbd>Ctrl+Shift+G</kbd></td></tr>
+      <tr><td>ロック / すべて外す</td><td><kbd>⌘L</kbd> / <kbd>⌥⌘L</kbd></td><td><kbd>Ctrl+L</kbd> / <kbd>Ctrl+Alt+L</kbd></td></tr>
+      <tr><td>設定だけ貼り付け</td><td><kbd>⌥⌘V</kbd></td><td><kbd>Ctrl+Alt+V</kbd></td></tr>
+      <tr><td>定規 / ガイド / ガイドのロック</td><td><kbd>⌘R</kbd> / <kbd>⌘;</kbd> / <kbd>⌥⌘;</kbd></td><td><kbd>Ctrl+R</kbd> / <kbd>Ctrl+;</kbd> / <kbd>Ctrl+Alt+;</kbd></td></tr>
+      <tr><td>選んだものの中心にガイド</td><td><kbd>⌘5</kbd></td><td><kbd>Ctrl+5</kbd></td></tr>
+      <tr><td>縫いの再生（縫い順の画面）</td><td>Space</td><td>Space</td></tr>
+    </table></div>
+    <p>G・R・S の途中で使うキー（X・Y・数字・<kbd>⇧</kbd>）は <a href="#grs">5章</a>、マニュアルパンチのキーは <a href="#punch">5章</a> にあります。道具のキーは、日本語入力がオンのままでも効きます。</p>
+    <p class="back"><a href="#toc">目次へ</a></p>
+  </section>
+
+  <!-- 16 -->
+  <section id="faq">
+    <h2><span class="no">16</span>困ったとき</h2>
+    <h4>何をしているかわからなくなった</h4>
+    <p>Esc を何回か押すと、いつもの選択の道具にもどり、選択も外れます。間違えた操作は <kbd>⌘Z</kbd> で取り消せます（200回前までもどれます）。</p>
+    <h4>道具のキーが効かない</h4>
+    <p>右パネルなどの文字の欄に入力している間は、キーが欄に入ります。Esc で欄から出るか、キャンバスをクリックしてから押します。</p>
+    <h4>ブロックに縫い目ができない</h4>
+    <p>形が閉じていないか、小さすぎる可能性があります。ペンは最初の点をクリックして閉じると面になり、Enter で終えると線になります。線を面にしたいときは、<kbd>⌘J</kbd> で閉じるか、右パネルの「種類」で「面」を選びます。</p>
+    <h4>枠からはみ出していると言われる</h4>
+    <p><kbd>⌘A</kbd> で全部を選び、オプションバーの W・H の数字で小さくします。または、作品の設定の「刺繍枠」で大きい枠を選びます。</p>
+    <h4>縫い上がりがかたい・生地が縮む</h4>
+    <p>糸が詰まりすぎています。表示の「密度」をオンにすると、詰まりすぎの所が赤く出ます。行の間隔を少し広げる（0.45mm くらい）、下縫いを「なし」にする、境目の重ねを小さくする、などで減らします。</p>
+    <h4>小さい文字がつぶれる</h4>
+    <p>小文字を含むなら 6.2mm 以上、大文字だけなら 5mm 以上にします。線の太さがそろったゴシック体を使い、「太字」はオンのままにします。</p>
+    <h4>サテンがタタミと同じに見える</h4>
+    <p>面のサテンは、1針で 7mm までしか渡せません。糸の向きが形の長い方向だと、分けて縫うのでタタミのように見えます。「糸の向きを形の短い方向に」を押します。それでも広いときは、タタミにするか、細い形に分けます（<a href="#fillsatin">6章</a>）。</p>
+    <h4>サテンがスカスカに見える</h4>
+    <p>細い柱や小さい円の柱で、間隔が広いと起きます。「間隔を幅に合わせる」を切り、「間隔」を 0.2〜0.3mm に詰めます。</p>
+    <h4>重なった所にすき間ができる・下の色がはみ出す</h4>
+    <p>作品の設定の「境目の重ね」で調整します。すき間ができるときは、プラスで少し大きくします（0.3〜1mm）。下の色が上の形のふちに乗るときは、縫う順を重なりの順にそろえるか（縫い順の画面の「レイヤーの順で縫う」）、境目の重ねを 0 以下にします。</p>
+    <h4>下に重なった形も縫いたいのに抜かれる</h4>
+    <p>そのブロックのくわしい設定で「このブロックは下も全部縫う」をオンにします。作品全体で抜かないときは、作品の設定の「見えている形のとおりに縫う」を切ります。</p>
+    <h4>ほかのブロックとの境目にふちが付かない</h4>
+    <p>ふちの「ふちの形」を「見えている形」にするか、「近くのふち」を「近くも縫う」にします（<a href="#edge">7章</a>）。</p>
+    <h4>糸替えが多い・「同じ色の糸を2回以上かけ直す」と出る</h4>
+    <p>縫い順の画面の「自動で並べる」で「色優先」を押します。</p>
+    <h4>対称の真ん中にすき間や段ができる</h4>
+    <p>対称の設定で「軸の近くの点をつなぐ」をオンにします。それでも離れるときは「つなぐ距離」を大きくします。</p>
+    <h4>隠したのに縫われる</h4>
+    <p><kbd>H</kbd> で隠したブロックも縫われます。縫わないときは、左の一覧の ◉ を押して ○ にします。</p>
+    <h4>読み込んだ PES を大きくしたら注意が出た</h4>
+    <p>読み込んだ縫い目は、90〜110% までにします。それより変えると針の間隔が変わり、詰まったり透けたりします。</p>
+    <h4>オートパンチで目や細い線が消える</h4>
+    <p>「色の数」を増やすか、「細かい所を省く」の数を小さくします。</p>
+    <h4>アップリケでミシンが手順の前で止まらない</h4>
+    <p>止める所は、同じ色への色替えとして PES に書いています。機種によって動きが違うので、はじめは端切れで試し縫いをして確かめます。</p>
+    <h4>別のパソコンで続きをしたい</h4>
+    <p>「作業データを保存」で保存した .stitch のファイルを、別のパソコンでこのツールの画面にドロップするか、「作業データを開く…」で開きます。ライブラリは「書き出す」で .stitchlib にして持っていきます。</p>
+    <h4>前の作業が出てこない</h4>
+    <p>自動保存は、使っているブラウザの中だけにあります。別のブラウザやプライベートウィンドウでは出てきません。ステータスバーに「自動保存できません」と出ているときは、作業データを保存してください。大事な作業は、こまめに作業データで保存しておくと安心です。</p>
+    <p class="back"><a href="#toc">目次へ</a></p>
+  </section>
+
+  <!-- 17 -->
+  <section id="glossary">
+    <h2><span class="no">17</span>用語集</h2>
+    <div class="tw"><table>
+      <tr><td class="k">入口・出口</td><td>ブロックの縫い始め（緑の「入」）と縫い終わり（赤の「出」）。</td></tr>
+      <tr><td class="k">送り</td><td>縫わずに針を動かす道すじ。マニュアルパンチで作ります。</td></tr>
+      <tr><td class="k">縫い方向線</td><td>帯（マニュアルパンチ）で、左右の同じ組の点を結ぶ線。この線に沿って縫います。</td></tr>
+      <tr><td class="k">向き線</td><td>面の糸の向きを決めるピンクの線。</td></tr>
+      <tr><td class="k">ジャンプ</td><td>糸を切って次の場所へ移ること。</td></tr>
+      <tr><td class="k">止め縫い</td><td>縫い始めと縫い終わりに入れる、ほつれ止めの小さな縫い。</td></tr>
+      <tr><td class="k">分割サテン</td><td>幅が 7mm を超えるサテンを、針を分けて縫うこと。</td></tr>
+      <tr><td class="k">密度</td><td>糸の詰まり具合。行の間隔が狭いほど高くなります。</td></tr>
+      <tr><td class="k">写し</td><td>対称で自動で作られる反対側の形。</td></tr>
+      <tr><td class="k">軸</td><td>対称の基準の線（ミラー）や点（回転・点対称）。紫で表示します。</td></tr>
+      <tr><td class="k">下敷き</td><td>タオルなどの毛足を寝かせるため、最初に縫う粗いタタミ。</td></tr>
+      <tr><td class="k">しつけ</td><td>布を固定するために最初に縫う、あとで抜く粗い走り縫い。</td></tr>
+      <tr><td class="k">読み込んだ縫い目</td><td>PES から読み込んだ針の並び。形や縫い方は変えられません。</td></tr>
+      <tr><td class="k">パーツ</td><td>ライブラリに保存したブロック。ほかの作品でも使えます。</td></tr>
+      <tr><td class="k">模様の元</td><td>縫い方「模様」で並べる小さな形。</td></tr>
+      <tr><td class="k">混在</td><td>2つ以上選んだとき、値がばらばらの欄の表示。</td></tr>
+    </table></div>
+    <p class="back"><a href="#toc">目次へ</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

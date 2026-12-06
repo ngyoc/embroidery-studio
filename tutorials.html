@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>刺繍スタジオ チュートリアル</title>
+<style>
+:root{--bg:#f0f2f5;--card:#fff;--text:#1c1e21;--sub:#65676b;--line:#dddfe2;--accent:#1877f2;--ok:#28a745;--warn:#b58100;--kbd:#eef0f3;--easy:#1f8a4c;--mid:#b86a00}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1d21;--card:#23262b;--text:#e6e8eb;--sub:#99a0aa;--line:#363b42;--accent:#3d8bfd;--ok:#3fb950;--warn:#d29922;--kbd:#30343a;--easy:#3fb950;--mid:#e3a03b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:15.5px;line-height:1.85;overflow-wrap:anywhere}
+.wrap{max-width:900px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:25px;margin:0 0 4px}
+.lead{color:var(--sub);margin:0 0 14px}
+.toman{display:inline-block;margin:0 0 18px;font-size:14px}
+nav,section{background:var(--card);border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.08);padding:18px 24px;margin-bottom:16px}
+a{color:var(--accent)}
+h2{font-size:20px;margin:0 0 8px;display:flex;align-items:center;gap:10px}
+h2 .no{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-size:14px;flex:none}
+h3{font-size:16.5px;margin:18px 0 4px}
+p{margin:6px 0}
+ul,ol{margin:6px 0;padding-left:22px}
+li{margin:3px 0}
+img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(--line);margin:10px 0 4px}
+.cap{font-size:13px;color:var(--sub);margin:0 0 6px}
+kbd{display:inline-block;background:var(--kbd);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 6px;font-size:12.5px;font-family:inherit;line-height:1.6}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:14.5px}
+td,th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{color:var(--sub);font-weight:600;font-size:13px}
+td:first-child{font-weight:600}
+.find td:last-child{white-space:nowrap}
+.find a{display:inline-block;min-width:1.6em;text-align:center;text-decoration:none;font-weight:700;background:var(--bg);border-radius:6px;padding:0 6px;margin:1px 2px}
+.tip{border-left:3px solid var(--ok);padding:6px 12px;margin:10px 0;background:rgba(40,167,69,.07);border-radius:0 6px 6px 0}
+.warn{border-left:3px solid var(--warn);padding:6px 12px;margin:10px 0;background:rgba(181,129,0,.08);border-radius:0 6px 6px 0}
+.tip b,.warn b{display:block}
+.tip ul,.warn ul{margin:2px 0 2px;padding-left:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px;font-size:13.5px;color:var(--sub)}
+.meta span{border:1px solid var(--line);border-radius:999px;padding:0 10px}
+.meta .easy{color:var(--easy);border-color:var(--easy);font-weight:700}
+.meta .mid{color:var(--mid);border-color:var(--mid);font-weight:700}
+.uses{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px;padding:0;list-style:none}
+.uses li{margin:0;background:var(--bg);border-radius:6px;padding:1px 10px;font-size:14px}
+.done img{margin-top:4px}
+.step{counter-reset:s;list-style:none;padding-left:0}
+.step>li{counter-increment:s;padding:8px 0 8px 40px;position:relative;border-bottom:1px dashed var(--line)}
+.step>li:last-child{border-bottom:0}
+.step>li::before{content:counter(s);position:absolute;left:0;top:8px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:grid;place-items:center}
+.toc{margin:0;padding-left:22px;columns:2;column-gap:24px}
+.toc a{text-decoration:none}
+.back{font-size:13px;text-align:right;margin:10px 0 0}
+@media (max-width:640px){
+  nav,section{padding:14px 14px}
+  .toc{columns:1}
+  .step>li{padding-left:36px}
+  .find td:last-child{white-space:normal}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>刺繍スタジオ チュートリアル</h1>
+  <p class="lead">「これを作りたい」から始める練習帳です。1本ずつ、作るものと使う機能、手順、うまくいかないときの直し方をまとめました。ボタンの名前は画面の表示どおりに書いています。</p>
+  <a class="toman" href="manual.html">使い方（マニュアル）を開く</a>
+
+  <nav id="find">
+    <h2>やりたいことから探す</h2>
+    <table class="find">
+      <tr><th>やりたいこと</th><th>チュートリアル</th></tr>
+      <tr><td>名前や文字を入れたい</td><td><a href="#t1">1</a><a href="#t5">5</a><a href="#t8">8</a></td></tr>
+      <tr><td>写真やイラストを刺繍にしたい</td><td><a href="#t2">2</a></td></tr>
+      <tr><td>ワッペンを作りたい</td><td><a href="#t1">1</a></td></tr>
+      <tr><td>左右対称のマークを作りたい</td><td><a href="#t3">3</a></td></tr>
+      <tr><td>布を貼りつけて縫いたい（アップリケ）</td><td><a href="#t4">4</a></td></tr>
+      <tr><td>Tシャツなど伸びる生地に縫いたい</td><td><a href="#t4">4</a></td></tr>
+      <tr><td>タオルに縫いたい</td><td><a href="#t6">6</a></td></tr>
+      <tr><td>模様に濃い所と薄い所を作りたい</td><td><a href="#t7">7</a></td></tr>
+      <tr><td>持っているPESに足したい</td><td><a href="#t8">8</a></td></tr>
+    </table>
+    <ol class="toc">
+      <li><a href="#t1">名前入りの丸いワッペン</a></li>
+      <li><a href="#t2">イラストをまるごと刺繍にする</a></li>
+      <li><a href="#t3">左右対称のマーク</a></li>
+      <li><a href="#t4">Tシャツにアップリケ</a></li>
+      <li><a href="#t5">ワンポイントの文字</a></li>
+      <li><a href="#t6">タオルに刺繍</a></li>
+      <li><a href="#t7">外ほど粗くなる丸い模様</a></li>
+      <li><a href="#t8">手持ちのPESに名前を足す</a></li>
+    </ol>
+    <p class="cap">キーの ⌘ はMacのキーです。WindowsではCtrlを使います。</p>
+  </nav>
+
+  <!-- 1 -->
+  <section id="t1">
+    <h2><span class="no">1</span>名前入りの丸いワッペン</h2>
+    <div class="meta"><span class="mid">ふつう</span><span>目安15分</span></div>
+    <div class="done"><img src="docs/tutorial/t1_done.jpg" alt="名前入りの丸いワッペンの仕上がり" loading="lazy"><p class="cap">仕上がりの表示。クリーム色の円の上側に名前が並び、紺のふちと切り取り線が囲んでいます。</p></div>
+    <h3>使う機能</h3>
+    <ul class="uses">
+      <li><a href="manual.html#shapes">楕円</a></li>
+      <li><a href="manual.html#text">文字</a></li>
+      <li><a href="manual.html#text">並べ方「円の上」</a></li>
+      <li><a href="manual.html#patch">ワッペンにする</a></li>
+      <li><a href="manual.html#pes">PESを書き出す</a></li>
+    </ul>
+    <h3>手順</h3>
+    <ol class="step">
+      <li>はじめの画面で「白紙から」を押します。</li>
+      <li>左の道具の「長方形」を右クリック（または長押し）して、出てきた一覧から「楕円」を選びます。キーなら <kbd>L</kbd> です。
+        <img src="docs/tutorial/t1_flyout.jpg" alt="長方形の道具から楕円を選ぶ" loading="lazy"><p class="cap">右下に小さな三角がある道具は、仲間の道具を一覧から選べます。</p></li>
+      <li>Shiftを押しながら、枠の中を斜めにドラッグして円を作ります。上の目盛りで-35から35まで（直径70mm）にします。</li>
+      <li>右の設定パネルの「糸の色」の右にあるボタン（例：209 マンダリン ▾）を押し、上の欄に番号を入れて円の色を選びます（例：010 と入れて Enter で 010 クリームイロ）。</li>
+      <li>左の道具の「文字」（<kbd>T</kbd>）を選び、円の中心から26mmくらい上をクリックします。</li>
+      <li>右の「文字」の欄に名前を入れます（例：HANAKO）。同じように「糸の色」の右のボタンで、文字の色も選びます（例：007 アイイロ）。</li>
+      <li>「大きさ」を8mmにして、「並べ方」の「円の上」を押します。「円の半径」を24mmに、「円の中心」を X 0・Y 0（円と同じ中心）にすると、文字が円のふちに沿って並びます。
+        <img src="docs/tutorial/t1_text.jpg" alt="文字を円の上に並べる設定" loading="lazy"><p class="cap">右の設定パネルの下のほうに「並べ方」と「円の半径」があります。</p></li>
+      <li><kbd>Esc</kbd> を2回押して、何も選んでいない状態にします。</li>
+      <li>上のメニューの「作る」から「ワッペンにする…」を選びます。何も選んでいないときは、全部をまとめて囲みます。</li>
+      <li>「ふちの色」を選びます。「ワッペンを作る」を押すと、サテンのふちと切り取り線ができます。
+        <img src="docs/tutorial/t1_patchdlg.jpg" alt="ワッペンの設定" loading="lazy"></li>
+      <li>キャンバスの上の見え方を「仕上がり」にして、糸の見え方を確かめます。</li>
+      <li>上の「書き出し」を押します。「デザイン名」に半角英数字で名前を入れて（例：HANAKO）、「PESを書き出す」を押します。
+        <img src="docs/tutorial/t1_export.jpg" alt="書き出しの画面" loading="lazy"><p class="cap">「書き出す前のチェック」に「!」が出たら、その行をクリックすると場所が分かります。見え方の「密度」で赤い所の広さも確かめられます。</p></li>
+    </ol>
+    <div class="warn"><b>うまくいかないとき</b>
+      <ul>
+        <li>文字が円からはみ出す・ずれる：「円の中心」が円と同じ（X 0・Y 0）か確かめて、「円の半径」を小さくします。半径を変えても円の中心は動きません。</li>
+      </ul></div>
+    <div class="tip"><b>コツ</b>
+      <ul>
+        <li>「円の半径」は円の半径から文字の大きさと3mmを引いた数が目安です（35 − 8 − 3 = 24）。</li>
+        <li>下側にも文字を入れたいときは、もう1つ文字を置いて「円の下」を選びます。</li>
+        <li>縫えたら、切り取り線に沿って切ります。ふちのサテンを切らずに切り抜けます。</li>
+      </ul></div>
+    <p class="back"><a href="#find">やりたいことから探す へもどる</a></p>
+  </section>
+
+  <!-- 2 -->
+  <section id="t2">
+    <h2><span class="no">2</span>イラストを下絵にして、まるごと刺繍にする</h2>
+    <div class="meta"><span class="easy">やさしい</span><span>目安10分</span></div>
+    <div class="done"><img src="docs/tutorial/t2_done.jpg" alt="鳥のイラストから作った刺繍の仕上がり" loading="lazy"><p class="cap">仕上がりの表示。鳥のイラストの色ごとにブロックができています。</p></div>
+    <h3>使う機能</h3>
+    <ul class="uses">
+      <li><a href="manual.html#underlay">下絵を読み込む</a></li>
+      <li><a href="manual.html#autopunch">下絵からまるごと作る（オートパンチ）</a></li>
+      <li><a href="manual.html#sewing-order">色優先</a></li>
+      <li><a href="manual.html#pes">PESを書き出す</a></li>
+    </ul>
+    <h3>手順</h3>
+    <ol class="step">
+      <li>はじめの画面で「下絵を読み込む」を押して、イラストの画像（PNG・JPG）を選びます。ここでは見本の <code>tests/fixtures/bird.png</code> を使います。</li>
+      <li>上のメニューの「作る」から「下絵からまるごと作る（オートパンチ）…」を選びます。下絵を読み込んだときに画面の下に出る「まるごと作る」を押しても同じです。</li>
+      <li>「色の数」を10にします。口ばしやおなかのような小さい色も、別の色として分かれます（絵によっては、指定より少ない色に分かれることがあります）。</li>
+      <li>色ごとに選ばれた糸を確かめます。糸のボタンを押すと選び直せます。この鳥では、ふちの紺が「406 グンジョウイロ」になりました。もう少し濃い紺にしたかったので「007 アイイロ」に替えました。
+        <img src="docs/tutorial/t2_dialog.jpg" alt="オートパンチの色の一覧" loading="lazy"><p class="cap">左のスイッチが「縫う・縫わない」、矢印の右が使う糸です。背景の白は最初から縫わない設定です。</p></li>
+      <li>「ブロックを作る」を押します。色ごとのブロックができて、縫い方の画面に切り替わります。</li>
+      <li>上の「縫い順」を押して、「自動で並べる」の表の「色優先」を押します。同じ色がまとまり、糸替えが少なくなります（この絵のように、はじめから色ごとにまとまっているときは回数が変わらないこともあります）。
+        <img src="docs/tutorial/t2_order.jpg" alt="縫い順の画面で色優先を選ぶ" loading="lazy"><p class="cap">表には並べ方ごとの糸替えの回数と移動の長さが出ます。</p></li>
+      <li>上の「書き出し」を押して、デザイン名を入れてから「PESを書き出す」を押します。</li>
+    </ol>
+    <div class="warn"><b>うまくいかないとき</b>
+      <ul>
+        <li>目や細い線が消える：「色の数」を増やすか、「細かい所を省く」の数を小さくします。</li>
+        <li>色がまだらに分かれる：写真のように色がなめらかに変わる絵は向きません。色の境目がはっきりしたイラストを使います。</li>
+      </ul></div>
+    <div class="tip"><b>コツ</b>
+      <ul>
+        <li>できたブロックは自分で作ったブロックと同じように縫い方や形を直せます。</li>
+        <li>糸は下絵の色に近いものが自動で選ばれますが、暗い色は灰色になりやすいので、一覧で必ず確かめます。</li>
+      </ul></div>
+    <p class="back"><a href="#find">やりたいことから探す へもどる</a></p>
+  </section>
+
+  <!-- 3 -->
+  <section id="t3">
+    <h2><span class="no">3</span>左右対称のマーク</h2>
+    <div class="meta"><span class="mid">ふつう</span><span>目安15分</span></div>
+    <div class="done"><img src="docs/tutorial/t3_done.jpg" alt="左右対称のハートの仕上がり" loading="lazy"><p class="cap">仕上がりの表示。右半分だけ描いて、左半分はミラーで写しています。</p></div>
+    <h3>使う機能</h3>
+    <ul class="uses">
+      <li><a href="manual.html#pen">ペン</a></li>
+      <li><a href="manual.html#sym">縦ミラー</a></li>
+      <li>対称の設定（軸の近くの点をつなぐ）</li>
+    </ul>
+    <h3>手順</h3>
+    <ol class="step">
+      <li>はじめの画面で「白紙から」を押し、左の道具の「ペン」（<kbd>P</kbd>）を選びます。上の「糸」で色を選びます（例：800 アカ）。</li>
+      <li>枠の中心の縦の線（上の目盛りの0）より右側に、ハートの半分を描きます。クリックすると角の点、ドラッグすると曲線の点になります。
+        <ul>
+          <li>0の線のすぐ右をクリック</li>
+          <li>右上でドラッグ（右へ引く）</li>
+          <li>右の端でドラッグ（下へ引く）</li>
+          <li>下の0の線の近くをクリック</li>
+          <li>最初の点をクリックして形を閉じる</li>
+        </ul>
+        <img src="docs/tutorial/t3_half.jpg" alt="ペンで描いたハートの右半分" loading="lazy"></li>
+      <li>形を選んだまま、右の設定パネルの「縦ミラー」を押します。</li>
+      <li>半分の形の左のふち（0の線）をクリックして、軸を置きます。軸は選んだ形のふちに吸い付きます。左側に写しが出ます。</li>
+      <li>右の「対称の設定…」を押して、「軸の近くの点をつなぐ」がオンになっていることを確かめます。オンなら、軸から「つなぐ距離」（最初は2mm）以内の点は軸の上にそろい、左右が1つの形になります。
+        <img src="docs/tutorial/t3_symset.jpg" alt="対称の設定" loading="lazy"><p class="cap">紫の点線が軸です。薄い色の側が写しです。</p></li>
+      <li>「閉じる」を押して、見え方を「仕上がり」にして確かめます。</li>
+    </ol>
+    <div class="warn"><b>うまくいかないとき</b>
+      <ul>
+        <li>真ん中にすき間や段ができる：対称の設定で「軸の近くの点をつなぐ」をオンにします。それでも離れるときは「つなぐ距離」を大きくします。</li>
+        <li>軸が思った所に置かれなかった：<kbd>⌘Z</kbd> で取り消して、もう一度「縦ミラー」から置き直します。</li>
+      </ul></div>
+    <div class="tip"><b>コツ</b>
+      <ul>
+        <li>軸から少し離れていても、つなぐ距離の中なら軸の上にそろうので、0の線ぴったりに点を打たなくても大丈夫です。</li>
+        <li>仕上がりの表示では、写した側だけ糸のすじが目立って見えます。縫い目は左右で1つの面としてつながっています。</li>
+        <li>写した側の点も自分で直したいときは、右の「確定」で本物の形にします。</li>
+      </ul></div>
+    <p class="back"><a href="#find">やりたいことから探す へもどる</a></p>
+  </section>
+
+  <!-- 4 -->
+  <section id="t4">
+    <h2><span class="no">4</span>Tシャツにアップリケ</h2>
+    <div class="meta"><span class="mid">ふつう</span><span>目安15分</span></div>
+    <div class="done"><img src="docs/tutorial/t4_done.jpg" alt="アップリケのふちの仕上がり" loading="lazy"><p class="cap">仕上がりの表示。画面に出るのはふちのサテンです。内側には自分で用意した布が入ります。</p></div>
+    <h3>使う機能</h3>
+    <ul class="uses">
+      <li>生地「Tシャツ（伸びる生地）」</li>
+      <li><a href="manual.html#shapes">長方形（角の丸み）</a></li>
+      <li><a href="manual.html#applique">アップリケにする</a></li>
+      <li><a href="manual.html#threads">糸の順番</a></li>
+    </ul>
+    <h3>手順</h3>
+    <ol class="step">
+      <li>はじめの画面の「生地」で「Tシャツ（伸びる生地）」を選んでから、「白紙から」を押します。</li>
+      <li>左の道具の「長方形」（<kbd>M</kbd>）を選び、上の「角の丸み」を10mmにします。「糸」でふちの色を選びます（例：019 ソライロ）。</li>
+      <li>枠の中をドラッグして、60×50mmくらいの角の丸い四角を作ります。これがアップリケの布の形になります。</li>
+      <li>形を選んだまま、右の設定パネルのいちばん下にある「アップリケにする…」を押します。</li>
+      <li>「糸密度」を4にして、「アップリケを作る」を押します。
+        <img src="docs/tutorial/t4_dialog.jpg" alt="アップリケの設定" loading="lazy"><p class="cap">上に並ぶ1〜4が、ミシンで縫う手順です。</p></li>
+      <li>元の形は縫わない設定になり、かわりに4つの手順のブロックができます。左の一覧の ⏸ の印は、その前でミシンが止まる所です。</li>
+      <li>上の「書き出し」を押します。「糸の順番」に、止まった所でやることが出ます。「印刷する」で紙に出しておくと、ミシンの横で見られます。
+        <img src="docs/tutorial/t4_export.jpg" alt="書き出しの画面の糸の順番" loading="lazy"><p class="cap">オレンジの ⏸ の行が、止まった所でやることです。</p></li>
+      <li>「PESを書き出す」を押します。</li>
+    </ol>
+    <h3>ミシンでの流れ</h3>
+    <table>
+      <tr><th>手順</th><th>やること</th></tr>
+      <tr><td>1.布の切り取り線</td><td>アップリケの布だけを枠に張って縫います。縫えたら布を外して、線に沿って切ります。</td></tr>
+      <tr><td>2.置く位置</td><td>Tシャツを枠に張り直します。アップリケを置く位置の線を縫います。</td></tr>
+      <tr><td>3.仮止め</td><td>線に合わせて、切った布を置きます。仮止めの線で布を押さえます。</td></tr>
+      <tr><td>4.ふち</td><td>仮止めの外側にはみ出た布をきわで切ります。そのあと、ふちをサテンで縫います。</td></tr>
+    </table>
+    <div class="warn"><b>うまくいかないとき</b>
+      <ul>
+        <li>「アップリケにする…」を押すと「面（または文字）を選んでください」と出る：線のブロックは使えません。面か文字を選びます。</li>
+        <li>ミシンが手順の前で止まらない：止まる所は同じ色への色替えとして書いています。機種によって動きが違うので、はじめは端切れで試し縫いをします。</li>
+        <li>書き出しのチェックに「糸が4層以上重なっている所が4mm²」のような小さい数が出る：4つの手順の縫い始めが同じ点で重なるためです。見え方の「密度」で赤い所が点くらいの大きさか確かめます。</li>
+      </ul></div>
+    <div class="tip"><b>コツ</b>
+      <ul>
+        <li>アップリケの設定の「型紙を SVG で保存」で、布の切り取り線を原寸の図にできます。布を先に切っておきたいときに使います。</li>
+        <li>Tシャツのような伸びる生地は、裏に刺繍用の芯を貼ってから枠に張ると、ずれにくくなります。</li>
+      </ul></div>
+    <p class="back"><a href="#find">やりたいことから探す へもどる</a></p>
+  </section>
+
+  <!-- 5 -->
+  <section id="t5">
+    <h2><span class="no">5</span>ワンポイントの文字</h2>
+    <div class="meta"><span class="easy">やさしい</span><span>目安5分</span></div>
+    <div class="done"><img src="docs/tutorial/t5_done.jpg" alt="ワンポイントの文字の仕上がり" loading="lazy"><p class="cap">仕上がりの表示（拡大）。大きさ15mmのサテンの文字です。</p></div>
+    <h3>使う機能</h3>
+    <ul class="uses">
+      <li><a href="manual.html#text">文字</a></li>
+      <li><a href="manual.html#types">縫い方（サテン・タタミ・走り縫い）</a></li>
+      <li>配置「枠の中央へ」</li>
+    </ul>
+    <h3>手順</h3>
+    <ol class="step">
+      <li>はじめの画面で「白紙から」を押します。左の道具の「文字」（<kbd>T</kbd>）を選び、上の「糸」で色を選びます。</li>
+      <li>枠の中をクリックすると「Text」という文字が置かれます。右の「文字」の欄で、入れたい言葉に書き換えます（例：Smile）。</li>
+      <li>「大きさ」を決めます。胸のワンポイントなら10〜20mmくらいが目安です。</li>
+      <li>「フォント」で字の形を選びます。Macでは最初は丸ゴシック（Hiragino Maru Gothic ProN）です。</li>
+      <li><kbd>Esc</kbd> を1回押して選択の道具にもどり、上の配置ボタンのいちばん右「枠の中央へ」を押します。ボタンにマウスを乗せると名前が出ます。
+        <img src="docs/tutorial/t5_text.jpg" alt="文字の設定と配置のボタン" loading="lazy"><p class="cap">右の「縫い方」で、サテン・タタミ・走り縫いを選べます。</p></li>
+      <li>右の「縫い方」を選びます。違いは下の表のとおりです。迷ったら最初のサテンのままにします。</li>
+      <li>見え方を「仕上がり」にして確かめ、「書き出し」でPESを書き出します。</li>
+    </ol>
+    <table>
+      <tr><th>縫い方</th><th>向いている文字</th></tr>
+      <tr><td>サテン</td><td>糸を端から端まで渡す、つやのある縫い方です。字の線が細めの文字に使います。</td></tr>
+      <tr><td>タタミ</td><td>短い針目の列で埋める縫い方です。字の線が太い大きな文字に使います。</td></tr>
+      <tr><td>走り縫い</td><td>字のふちだけを線で縫います。軽く仕上げたいときに使います。</td></tr>
+    </table>
+    <div class="warn"><b>うまくいかないとき</b>
+      <ul>
+        <li>小さい文字がつぶれる：小文字を含むなら6.2mm以上、大文字だけなら5mm以上にします。小さいときは書き出しのチェックでも知らせます。</li>
+        <li>縫い目の表示で、縦の線の中を糸が線に沿って長く渡っている：文字のサテンは、ふだん線ごとに直角に糸を渡します。幅の広い線では糸が長くなるので、タタミにすると短い針目で埋まります。</li>
+      </ul></div>
+    <div class="tip"><b>コツ</b>
+      <ul>
+        <li>明朝体のように細い所がある字は、細い所が縫えずに消えることがあります。線の太さがそろったゴシック体が縫いやすいです。</li>
+        <li>「太字」は最初からオンです。細く見えるときはオンのままにします。</li>
+      </ul></div>
+    <p class="back"><a href="#find">やりたいことから探す へもどる</a></p>
+  </section>
+
+  <!-- 6 -->
+  <section id="t6">
+    <h2><span class="no">6</span>タオルに刺繍</h2>
+    <div class="meta"><span class="easy">やさしい</span><span>目安10分</span></div>
+    <div class="done"><img src="docs/tutorial/t6_done.jpg" alt="タオル用の下敷きを付けた文字の仕上がり" loading="lazy"><p class="cap">仕上がりの表示（拡大）。文字のまわりの白いしま模様が下敷きです。</p></div>
+    <h3>使う機能</h3>
+    <ul class="uses">
+      <li>生地「タオル」</li>
+      <li><a href="manual.html#knockdown">タオル用の下敷き</a></li>
+      <li><a href="manual.html#check">書き出す前のチェック</a></li>
+    </ul>
+    <h3>手順</h3>
+    <ol class="step">
+      <li>はじめの画面の「生地」で「タオル」を選んでから、「白紙から」を押します。作ったあとでも、作品の設定の「生地」で変えられます。
+        <img src="docs/tutorial/t6_start.jpg" alt="はじめの画面で生地にタオルを選ぶ" loading="lazy"></li>
+      <li>図案を作ります。ここでは文字「Hana」を大きさ20mmで置きました（文字の置き方は<a href="#t5">チュートリアル5</a>）。</li>
+      <li>上のメニューの「作る」から「タオル用の下敷き…」を選びます。
+        <img src="docs/tutorial/t6_dialog.jpg" alt="タオル用の下敷きの設定" loading="lazy"><p class="cap">図案の外形を少し広げた範囲を粗いタタミで最初に縫います。</p></li>
+      <li>「糸の色」はタオルに近い色にします（白いタオルなら「001 シロ」）。</li>
+      <li>「下敷きを作る」を押します。一覧のいちばん上に「下敷き」ができて、最初に縫うよう固定されます。</li>
+      <li>上の「書き出し」を押し、チェックに「下敷きがありません」が出ていないことを確かめてから書き出します。</li>
+    </ol>
+    <div class="warn"><b>うまくいかないとき</b>
+      <ul>
+        <li>下敷きが透けて見える：糸の色をタオルの色に近づけます。行の間隔は1.2〜2mmくらいが目安です。</li>
+        <li>毛足が長くて1層では寝かせきれない：下敷きの「重ねる数」を「2層（90°で交差）」にします。</li>
+      </ul></div>
+    <div class="tip"><b>コツ</b>
+      <ul>
+        <li>下敷きの糸の色は、作品の設定の「生地の色」から近い糸を選んでいます。先に生地の色を合わせておくと選び直さずに済みます。</li>
+        <li>生地をあとから変えたときは、作品の設定の「全部のブロックに使う」で、今あるブロックにも生地の設定を使えます。</li>
+      </ul></div>
+    <p class="back"><a href="#find">やりたいことから探す へもどる</a></p>
+  </section>
+
+  <!-- 7 -->
+  <section id="t7">
+    <h2><span class="no">7</span>外ほど粗くなる丸い模様</h2>
+    <div class="meta"><span class="mid">ふつう</span><span>目安10分</span></div>
+    <div class="done"><img src="docs/tutorial/t7_done.jpg" alt="外ほど粗くなる同心円の縫い目" loading="lazy"><p class="cap">縫い目の表示。中心は糸が詰まり、外へ行くほど輪の間が広がります。</p></div>
+    <h3>使う機能</h3>
+    <ul class="uses">
+      <li><a href="manual.html#shapes">楕円</a></li>
+      <li><a href="manual.html#types">縫い方「同心円」</a></li>
+      <li><a href="manual.html#gradient">密度のグラデーション「円形」</a></li>
+      <li>くわしい設定「下縫い」</li>
+    </ul>
+    <h3>手順</h3>
+    <ol class="step">
+      <li>はじめの画面で「白紙から」を押します。左の道具の「長方形」を右クリック（または長押し）して「楕円」を選び（キーなら <kbd>L</kbd>）、上の「糸」で色を選びます。</li>
+      <li>Shiftを押しながらドラッグして、直径60mmくらいの円を作ります。</li>
+      <li>右の「縫い方」で今の縫い方の欄（「変える」）を押して一覧を開き、「流れに沿う」の「同心円」を選びます。</li>
+      <li>「密度のグラデーション」の「変え方」で「円形（中心から外へ）」を選びます。</li>
+      <li>「中心の間隔」を0.4mm、「外側の間隔」を1.5mmにします。
+        <img src="docs/tutorial/t7_grad.jpg" alt="密度のグラデーションの設定" loading="lazy"><p class="cap">「変わりきる距離」が0なら、形のいちばん遠い所まで少しずつ変わります。</p></li>
+      <li>「くわしい設定」を開き、「下縫い」の種類を「ふち」にします。粗い所のすき間から下縫いが見えなくなります。</li>
+      <li>見え方を「縫い目」にして、外ほど輪の間が広がっているか確かめます。</li>
+    </ol>
+    <div class="warn"><b>うまくいかないとき</b>
+      <ul>
+        <li>仕上がりの表示だと粗さが分からない：仕上がりの表示は形の色を下に敷いて描くので、すき間が見えにくくなります。縫い目の表示で確かめます。</li>
+        <li>中心がずれている：「中心を形の真ん中に」を押すか、キャンバスの緑の点をドラッグします。</li>
+      </ul></div>
+    <div class="tip"><b>コツ</b>
+      <ul>
+        <li>「変わり方」を「なめらか」にすると、中心の近くと外の端で、間隔の変わり方がゆるやかになります。</li>
+        <li>タタミとサテンでも密度のグラデーションを使えます。この2つでは「直線」も選べて、一方向に向かって粗くできます。</li>
+      </ul></div>
+    <p class="back"><a href="#find">やりたいことから探す へもどる</a></p>
+  </section>
+
+  <!-- 8 -->
+  <section id="t8">
+    <h2><span class="no">8</span>手持ちのPESに名前を足す</h2>
+    <div class="meta"><span class="easy">やさしい</span><span>目安10分</span></div>
+    <div class="done"><img src="docs/tutorial/t8_done.jpg" alt="読み込んだ鳥のPESの下に名前を足した仕上がり" loading="lazy"><p class="cap">仕上がりの表示。鳥は読み込んだPESのまま、下に名前を足しています。</p></div>
+    <h3>使う機能</h3>
+    <ul class="uses">
+      <li><a href="manual.html#import">PESを読み込む</a></li>
+      <li>刺繍枠</li>
+      <li><a href="manual.html#text">文字</a></li>
+      <li>配置「左右中央」</li>
+      <li><a href="manual.html#pes">PESを書き出す</a></li>
+    </ul>
+    <h3>手順</h3>
+    <ol class="step">
+      <li>はじめの画面で「白紙から」を押します。上のメニューの「ファイル」から「PES を読み込む…」を選び、PESファイルを開きます。ここでは見本の鳥を書き出したPESを使います。</li>
+      <li>名前を入れる場所が足りないときは、<kbd>Esc</kbd> を2回押してから、作品の設定の「刺繍枠」で大きい枠を選びます（例：13×18cm）。
+        <img src="docs/tutorial/t8_loaded.jpg" alt="PESを読み込んで刺繍枠を大きくした画面" loading="lazy"><p class="cap">読み込んだ縫い目は色ごとのブロックになり、1つのグループにまとまります。</p></li>
+      <li>左の道具の「文字」（<kbd>T</kbd>）を選び、上の「糸」で色を選んでから、図案の下をクリックします。</li>
+      <li>右の「文字」の欄に名前を入れて、「大きさ」を決めます（例：Kotori、10mm）。</li>
+      <li><kbd>Esc</kbd> を1回押して選択の道具にもどり、<kbd>⌘A</kbd> で全部を選びます。上の配置ボタンの「左右中央」（左から2つ目）を押すと、図案と名前の中心がそろいます。
+        <img src="docs/tutorial/t8_align.jpg" alt="全部を選んで左右中央にそろえる" loading="lazy"></li>
+      <li>見え方を「仕上がり」にして確かめ、「書き出し」でPESを書き出します。</li>
+    </ol>
+    <div class="warn"><b>うまくいかないとき</b>
+      <ul>
+        <li>書き出しのチェックに注意が出る：読み込んだ縫い目の中身は変えられないので、元のPESにあった注意はそのまま出ます。足した文字についての注意がなければ大丈夫です。</li>
+        <li>読み込んだ図案を大きくしたい：読み込んだ縫い目は90〜110%までにします。それより変えると針の間隔が変わり、詰まったり透けたりします。</li>
+      </ul></div>
+    <div class="tip"><b>コツ</b>
+      <ul>
+        <li>読み込んだ縫い目は形や縫い方を変えられません。糸の色・縫う順番・位置は変えられます。</li>
+        <li>続きを編集したいときは、書き出しの画面の「作業データを保存」もしておきます。</li>
+      </ul></div>
+    <p class="back"><a href="#find">やりたいことから探す へもどる</a></p>
+  </section>
+</div>
+</body>
+</html>
