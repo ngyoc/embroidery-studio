@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ja" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>刺繍スタジオ</title>
+<link rel="stylesheet" href="css/app.css?v=0.27">
+</head>
+<body>
+<div class="app" id="app">
+  <header>
+    <div class="logo"><i></i>刺繍スタジオ<span class="ver" id="verLbl"></span></div>
+    <nav class="menus" id="menus"></nav>
+    <div class="ws" id="ws">
+      <button data-ws="1" class="on">デザイン<b>⌘1</b></button>
+      <button data-ws="2">縫い方<b>⌘2</b></button>
+      <button data-ws="3">縫い順<b>⌘3</b></button>
+      <span class="gap"></span>
+      <button data-ws="4">書き出し<b>⌘4</b></button>
+    </div>
+    <div class="hd-r">
+      <div class="cmdk" id="cmdkBtn"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>コマンドを検索<kbd>⌘K</kbd></div>
+      <button class="btn icon" id="undoBtn" title="取り消し（⌘Z）"><svg class="ic" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+      <button class="btn icon" id="redoBtn" title="やり直し（⇧⌘Z）"><svg class="ic" viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+    </div>
+  </header>
+  <div class="ctx" id="ctx"></div>
+  <div class="main">
+    <aside class="tools" id="tools"></aside>
+    <aside class="left" id="left"></aside>
+    <section class="stage" id="stage">
+      <svg id="cv" class="v-shape" viewBox="-570 -570 1140 1140">
+        <defs id="defs">
+          <filter id="thread" x="-5%" y="-5%" width="110%" height="110%"><feDropShadow dx="0.8" dy="1.4" stdDeviation="0.9" flood-color="#000" flood-opacity=".45"/></filter>
+          <pattern id="fabric" width="8" height="8" patternUnits="userSpaceOnUse">
+            <rect width="8" height="8" fill="var(--fab, #f3efe6)"/>
+            <path d="M0 4h8M4 0v8" stroke="#000" stroke-opacity=".05" stroke-width="1.2"/>
+          </pattern>
+        </defs>
+        <g id="g-hoop"></g><g id="g-photo"></g><g id="g-under"></g><g id="g-stitch"></g><g id="g-sim"></g><g id="g-shapes"></g><g id="g-dens"></g><g id="g-ov"></g><g id="g-draw"></g>
+      </svg>
+      <canvas class="ruler top" id="rulerTop"></canvas><canvas class="ruler left" id="rulerLeft"></canvas><div class="ruler corner" id="rulerCorner" title="⌘R で定規の表示・非表示"></div>
+      <div class="float views" id="views">
+        <button data-v="shape" class="on">形</button><button data-v="stitch">縫い目</button><button data-v="real">仕上がり</button>
+        <span style="width:1px;height:18px;background:var(--line)"></span>
+        <label class="chk"><input type="checkbox" id="chkPhoto" checked>下絵</label>
+        <label class="chk"><input type="checkbox" id="chkUnder" checked>下縫い</label>
+        <label class="chk thw" title="仕上がりの糸の太さ（小さい図案は細くすると見やすい）">糸の太さ<input type="range" id="thw" min="0.15" max="0.5" step="0.05" value="0.35"><span id="thwV">0.35</span>mm</label>
+        <label class="chk realonly" title="糸のすき間に、糸の色を少し暗くした塗りを敷く（ふだんはオフ。オフのほうが本当の仕上がりの質感に近い）"><input type="checkbox" id="chkBase">下地</label>
+        <label class="chk" title="針が落ちる点を表示（縫い目の表示のとき）"><input type="checkbox" id="chkPts">針の点</label>
+        <label class="chk" title="糸が何層も重なって硬くなる所を色で示す"><input type="checkbox" id="chkDens">密度</label>
+      </div>
+      <div class="float zoombox"><button class="btn sm" id="zOut">－</button><span id="zLbl">100%</span><button class="btn sm" id="zIn">＋</button><button class="btn sm" id="zFit">全体</button></div>
+      <div class="float sim hidden" id="sim">
+        <button class="btn sm" id="simPrevC" title="前の色（止める所）の始めへ">⏮</button>
+        <button class="btn sm" id="simBack" title="1針もどす（Shiftで10針、Altで100針）">◀</button>
+        <button class="btn sm" id="simPlay">▶ 再生</button>
+        <button class="btn sm" id="simFwd" title="1針すすめる（Shiftで10針、Altで100針）">▶</button>
+        <button class="btn sm" id="simNextC" title="次の色（止める所）の始めへ">⏭</button>
+        <input type="range" id="simR" min="0" max="1000" value="1000">
+        <input class="num simn" id="simN" title="針の番号を入れて Enter でそこへ">
+        <span class="cnt" id="simCnt"></span>
+        <label title="選んでいるブロックだけを縫って見る"><input type="checkbox" id="simOnly">選んだものだけ</label>
+        <select class="sel" style="width:auto" id="simSpd"><option value="1">×1</option><option value="4" selected>×4</option><option value="16">×16</option><option value="64">×64</option></select>
+        <label><input type="checkbox" id="simStop" checked>糸替えで止める</label>
+      </div>
+      <div class="float legend hidden" id="legend">
+        <div><i style="border-color:#f85149"></i>ジャンプ（糸を切って移動）</div>
+        <div><i style="border-color:#d29922"></i>糸替えをはさむ移動</div>
+        <div><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#3fb950"></span>縫い始め</div>
+      </div>
+      <div class="float pickbar hidden" id="pickbar"></div>
+      <div class="float adjust hidden" id="adjust"></div>
+      <div class="empty hidden" id="empty"></div>
+      <div class="dropcover hidden" id="dropcover"><div>ここにドロップ<br><small>画像は下絵に、作業データ（.stitch）は開きます</small></div></div>
+    </section>
+    <aside class="side" id="side"></aside>
+  </div>
+  <section class="dock hidden" id="dock"></section>
+  <footer id="foot"></footer>
+</div>
+
+<script src="changelog.js?v=0.27"></script>
+<script src="js/geom.js?v=0.27"></script>
+<script src="js/fills2.js?v=0.27"></script>
+<script src="js/fills3.js?v=0.27"></script>
+<script src="js/pes.js?v=0.27"></script>
+<script src="js/pesread.js?v=0.27"></script>
+<script src="js/threads.js?v=0.27"></script>
+<script src="js/model.js?v=0.27"></script>
+<script src="js/sym.js?v=0.27"></script>
+<script src="js/textsatin.js?v=0.27"></script>
+<script src="js/railsatin.js?v=0.27"></script>
+<script src="js/stitch.js?v=0.27"></script>
+<script src="js/store.js?v=0.27"></script>
+<script src="js/raster.js?v=0.27"></script>
+<script src="js/autopunch.js?v=0.27"></script>
+<script src="js/svgin.js?v=0.27"></script>
+<script src="js/app.js?v=0.27"></script>
+<script src="js/canvas.js?v=0.27"></script>
+<script src="js/realview.js?v=0.27"></script>
+<script src="js/tools.js?v=0.27"></script>
+<script src="js/symui.js?v=0.27"></script>
+<script src="js/library.js?v=0.27"></script>
+<script src="js/craft.js?v=0.27"></script>
+<script src="js/panels.js?v=0.27"></script>
+<script src="js/table.js?v=0.27"></script>
+<script src="js/main.js?v=0.27"></script>
+</body>
+</html>
