@@ -1,0 +1,9 @@
+# macOS
+.DS_Store
+
+# Dependencies
+node_modules/
+
+# Test outputs (the PES round-trip test also has tests/pes/.gitignore for out/)
+tests/**/out/
+*.log
