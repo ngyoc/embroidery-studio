@@ -12,8 +12,8 @@ A browser-based embroidery digitizer: trace a picture, turn it into stitch block
 - **Run locally:** clone the repository and open `index.html` in a browser. It works straight from `file://`; no server is needed.
 
   ```sh
-  git clone <this repository>
-  open embroidery_studio/index.html   # macOS; or double-click index.html
+  git clone https://github.com/ngyoc/embroidery-studio.git
+  open embroidery-studio/index.html   # macOS; or double-click index.html
   ```
 
   Any static file server works too (for example `python3 -m http.server`), and the app can live in any sub-folder.
