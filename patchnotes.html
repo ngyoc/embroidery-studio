@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>刺繍スタジオ パッチノート</title>
+<style>
+:root{--bg:#f0f2f5;--card:#fff;--text:#1c1e21;--sub:#65676b;--line:#dddfe2;--accent:#1877f2;--ok:#28a745;--warn:#b58100;--danger:#dc3545}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1d21;--card:#23262b;--text:#e6e8eb;--sub:#99a0aa;--line:#363b42;--accent:#3d8bfd;--ok:#3fb950;--warn:#d29922;--danger:#f85149}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.7}
+.wrap{max-width:900px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:22px;margin:0 0 4px}
+.lead{color:var(--sub);margin:0 0 20px}
+.ver{background:var(--card);border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.1);padding:20px 24px;margin-bottom:16px}
+.vh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.vh b{font-size:20px}
+.vh .date{color:var(--sub);font-size:13px}
+.vh .ttl{font-weight:700}
+.vh a{margin-left:auto;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:6px 12px;border-radius:6px}
+.latest{font-size:11px;font-weight:700;color:#fff;background:var(--ok);padding:1px 7px;border-radius:4px}
+.sum{margin:8px 0 4px;color:var(--sub)}
+h3{font-size:14px;margin:14px 0 4px}
+h3.k-追加{color:var(--ok)} h3.k-変更{color:var(--accent)} h3.k-修正{color:var(--warn)} h3.k-未実装,h3.k-既知の問題{color:var(--sub)}
+ul{margin:0;padding-left:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>刺繍スタジオ パッチノート</h1>
+  <p class="lead">版ごとの変更点です。「この版を開く」で、その時点のツールをそのまま試せます。</p>
+  <div id="list"></div>
+</div>
+<script src="changelog.js"></script>
+<script>
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+document.getElementById('list').innerHTML=(window.CHANGELOG||[]).map((v,i)=>`
+  <section class="ver">
+    <div class="vh"><b>${esc(v.ver)}</b>${i===0?'<span class="latest">最新</span>':''}<span class="ttl">${esc(v.title)}</span><span class="date">${esc(v.date)}</span>
+      ${v.dir?`<a href="${esc(v.dir)}">この版を開く</a>`:''}</div>
+    <p class="sum">${esc(v.summary)}</p>
+    ${Object.entries(v.sections).map(([k,items])=>`<h3 class="k-${esc(k)}">${esc(k)}</h3><ul>${items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')}
+  </section>`).join('');
+</script>
+</body>
+</html>
